@@ -1,6 +1,6 @@
 # Abdul Jaleel Kavungal — studio portfolio
 
-> Studio portfolio of open work in trustworthy AI, agent systems, and secure software.
+> Studio portfolio of work in trustworthy AI, agent systems, and secure software.
 
 ## Selected work
 
