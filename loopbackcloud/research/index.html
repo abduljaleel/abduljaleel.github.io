@@ -116,7 +116,6 @@
     .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
     .foot-links a:hover { color: var(--text); }
     .foot .note { font-size: 13px; }
-    .foot .note b { color: var(--text-2); }
 
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1); }
     .reveal.in { opacity: 1; transform: none; }
@@ -147,13 +146,8 @@
         <a href="../#services">Services</a>
         <a href="../#compare">Compare</a>
         <a href="../#self-host">Self-host</a>
-        <a href="https://github.com/abduljaleel/loopbackcloud#readme">Docs</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="https://github.com/abduljaleel/loopbackcloud" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          GitHub
-        </a>
         <a class="btn btn-primary" href="../#how">Get started</a>
       </div>
     </div>
@@ -177,7 +171,7 @@
           <div class="note-body">
             <p>Most of Loopback's 117 emulated services run as fast in-process handlers inside the GraalVM-native emulator binary. Shared in-memory state keeps latency low — list-table calls complete in microseconds — and makes snapshots trivial: export serializes the same stores the handlers read and write. This is the default path for S3, DynamoDB, SQS, IAM, Blob Storage, Pub/Sub, and dozens of other wire-compatible APIs.</p>
             <p>Services marked with a dot on the Features page escalate to Docker-backed engines when fidelity demands real processes: Lambda runs in containerized runtimes, RDS spins up actual Postgres, OpenSearch launches real nodes, EKS and GKE talk to local cluster APIs, Cosmos DB and Azure SQL use real database containers. The router selects the backend per service at request time; SDKs, CLIs, and IaC see identical API shapes and error codes either way.</p>
-            <p>The engineering trade-off is explicit: in-process for speed and determinism in CI, Docker when behavioral semantics depend on a real runtime or database engine. Compatibility tests in the repo exercise both paths against production SDKs so regressions surface before users hit them.</p>
+            <p>The engineering trade-off is explicit: in-process for speed and determinism in CI, Docker when behavioral semantics depend on a real runtime or database engine. Compatibility tests exercise both paths against production SDKs so regressions surface before users hit them.</p>
           </div>
           <div class="note-topics">
             <span class="note-topic">Architecture</span>
@@ -262,10 +256,10 @@
   <section style="padding-top:20px;padding-bottom:72px">
     <div class="wrap">
       <div class="cta-band reveal">
-        <h2>Dive into the source</h2>
-        <p>Loopback Cloud is open source under MIT. Read the code, run the tests, open an issue.</p>
+        <h2>Ready to loop back?</h2>
+        <p>AWS, Azure, and GCP on your machine in seconds — no account, no auth token, no spend.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/abduljaleel/loopbackcloud" rel="noopener">GitHub
+          <a class="btn btn-primary" href="../#how">Get started
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="../blog/">Read the blog</a>
@@ -291,12 +285,9 @@
         <a href="../#services">Services</a>
         <a href="../#compare">Compare</a>
         <a href="../#self-host">Self-host</a>
-        <a href="https://github.com/abduljaleel/loopbackcloud#readme">Docs</a>
-        <a href="https://github.com/abduljaleel/loopbackcloud" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="wrap foot" style="margin-top:18px">
-      <p class="note">Built on the open-source <b>Loopback Cloud</b> engine · MIT licensed</p>
       <p class="note">The entire cloud, looped back to <code style="font-family:var(--mono)">127.0.0.1</code></p>
     </div>
   </footer>
