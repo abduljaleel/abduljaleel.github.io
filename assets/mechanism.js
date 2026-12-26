@@ -117,18 +117,6 @@ const Mech = (() => {
       const shield = fillet([[-.15, .16], [0, .2], [.15, .16], [.15, -.02], [.08, -.15], [0, -.21], [-.08, -.15], [-.15, -.02]], .05);
       return [S(ratchet(.98, 26, .11), [hub, ...range(4).map(i => rev(spin(shift(shield, 0, .56), i / 4 * TAU)))], 0, .14, f), ...seat(.14, .09, .24)];
     },
-
-    // Constant width in every direction, around one small trusted kernel.
-    'lean-dynamics': f => {
-      const v = range(3).map(i => pt(.763, i / 3 * TAU + TAU / 4)), o = v.flatMap((c, i) => {
-        const p = v[(i + 1) % 3], q = v[(i + 2) % 3], r = hypot(p[0] - c[0], p[1] - c[1]), a = atan2(p[1] - c[1], p[0] - c[0]); let b = atan2(q[1] - c[1], q[0] - c[0]); while (b < a) b += TAU;
-        return range(26).map(j => [c[0] + r * cos(a + (b - a) * j / 26), c[1] + r * sin(a + (b - a) * j / 26)]);
-      });
-      return [S(o, [hub, ...range(3).map(i => bore(.1, ...pt(.5, i / 3 * TAU + TAU / 4), 28))], 0, .2, f), S(circle(.3, 48), [hub], .2, .28, f), ...seat(.28, .06, .2)];
-    },
-
-    // Six spokes for six plays, and a rim that closes the loop.
-    'ai-native-sdlc': f => [S(gear(1.08, 48, .075), [...range(6).map(i => pane(i / 6 * TAU, (i + 1) / 6 * TAU, .27, .86, .045, .05)), hub], 0, .13, f), ...seat(.13, .1)],
   };
   // The foot of the shaft: a ruby bearing set in a steel plate, as under a watch pivot.
   parts.bearing = f => [S(circle(.52), [], 0, .1, f, { etch: .4 }), S(circle(.27, 48), [], .1, .16, 'gilt'), S(circle(.19, 40), [], .16, .18, 'jewel', { flat: 1 })];
@@ -273,7 +261,7 @@ const Mech = (() => {
   const EDGE = { day: 'rgba(12,22,52,.62)', night: 'rgba(3,7,20,.9)' }, edge = () => night.matches ? EDGE.night : EDGE.day;
   const SHAFT = .1, PIVOT = .055, TURN = .0045; // shaft and pivot radii; radians turned per pixel scrolled
   const bore = w => Math.round(w / 23) * 2; // the page's shaft is a whole, even number of pixels wide, so drawn and styled lengths meet exactly
-  const REST = { ax: 2.5, wharf: .5, 'x-road': .12, loopbackcloud: .3, 'lean-dynamics': .9 }; // resting angles that show a part's shape
+  const REST = { ax: 2.5, wharf: .5, 'x-road': .12, loopbackcloud: .3 }; // resting angles that show a part's shape
   const roll = () => still.matches ? 0 : scrollY * TURN;
   // A machine that cannot redraw turning trains in time gets trains that only slide.
   let strain = 0, held = null;
