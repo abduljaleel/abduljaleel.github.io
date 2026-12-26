@@ -80,7 +80,10 @@
     .nav-links a:hover { background: rgba(255,255,255,.05); color: var(--text); }
     .nav-links a.on { background: rgba(240,166,78,.1); color: var(--accent-strong); }
     .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-    @media (max-width: 860px) { .nav-links { display: none; } }
+    /* The nine links need 1152px at full size. Below that they share the space between the logo and the button, and hide once they no longer fit. */
+    @media (max-width: 1170px) { .nav-links { flex: 1; gap: 0; margin-left: 0; } .nav-links a { flex: auto; padding: 8px 6px; text-align: center; white-space: nowrap; } }
+    @media (max-width: 1010px) { .nav-links { display: none; } }
+    @media (max-width: 355px) { .nav-in { gap: 8px; padding: 0 16px; } .nav-cta .btn { padding: 12px; } }
 
     .page-hero { padding: 72px 0 48px; text-align: center; }
     .page-hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.03em; margin: 16px 0 0; font-weight: 820; }
