@@ -43,6 +43,10 @@
     }
     a { color: inherit; text-decoration: none; }
     ::selection { background: var(--ring); color: #1a1205; }
+    /* A command too long for its line may break, so it is never cut off and never pushes a card wider.
+       .keep holds the last part of a command together, so the break falls after a slash. */
+    p code, li code, figcaption code { overflow-wrap: anywhere; }
+    .keep { white-space: nowrap; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
     .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
       color: var(--accent-strong); display: inline-flex; align-items: center; gap: 8px; }
@@ -243,7 +247,7 @@
         <div class="lab-card reveal">
           <h3>Agent-native (MCP)</h3>
           <p>A built-in Model Context Protocol server lets AI agents build real infra, inspect every cloud, and drive every lab — zero spend, zero blast radius. <strong>42 AWS / 24 Azure / 19 GCP</strong> tools: inspect, provision, chaos, clock, cost, snapshots, interconnect, GenAI.</p>
-          <p>Connect with <code>claude mcp add --transport http loopback http://localhost:4566/_loopback/mcp</code>. Tools return structured JSON mapped to <code>/_loopback/*</code> and cloud-native APIs — agents chain create-bucket, set-chaos, advance-clock, and export-snapshot without parsing CLI output.</p>
+          <p>Connect with <code>claude mcp add --transport http loopback http://localhost:4566/<span class="keep">_loopback/mcp</span></code>. Tools return structured JSON mapped to <code>/_loopback/*</code> and cloud-native APIs — agents chain create-bucket, set-chaos, advance-clock, and export-snapshot without parsing CLI output.</p>
         </div>
         <div class="lab-card reveal">
           <h3>Offline GenAI gateway</h3>
@@ -272,7 +276,7 @@
         </div>
         <div class="lab-card reveal" style="grid-column: 1 / -1; max-width: 560px; margin: 0 auto; width: 100%;">
           <h3>Multicloud interconnect</h3>
-          <p>Model cross-cloud connectivity like AWS Interconnect — hub on <code>localhost:4566</code>, Azure and GCP gateways on <code>:4577</code> and <code>:4588</code>. Cross-cloud calls return <code>403</code> until authorized via <code>POST /_loopback/interconnects/authorize</code>.</p>
+          <p>Model cross-cloud connectivity like AWS Interconnect — hub on <code>localhost:4566</code>, Azure and GCP gateways on <code>:4577</code> and <code>:4588</code>. Cross-cloud calls return <code>403</code> until authorized via <code>POST /_loopback/interconnects/<span class="keep">authorize</span></code>.</p>
           <p>Then S3 talks to Blob Storage, Pub/Sub reaches SQS, and chaos can drop the link mid-test — explicit trust boundaries without VPC peering, ExpressRoute, or Cloud Interconnect setup.</p>
         </div>
       </div>

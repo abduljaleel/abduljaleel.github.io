@@ -43,6 +43,10 @@
     }
     a { color: inherit; text-decoration: none; }
     ::selection { background: var(--ring); color: #1a1205; }
+    /* A command too long for its line may break, so it is never cut off and never pushes a card wider.
+       .keep holds the last part of a command together, so the break falls after a slash. */
+    p code, li code, figcaption code { overflow-wrap: anywhere; }
+    .keep { white-space: nowrap; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
     .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
       color: var(--accent-strong); display: inline-flex; align-items: center; gap: 8px; }
@@ -212,7 +216,7 @@
           <div class="theme-icon" aria-hidden="true">⇄</div>
           <h3>Multicloud interconnect</h3>
           <p>Modeling cross-cloud connectivity with authorize gates, attachment records, and chaos on links — so engineers can test failover and partition behavior without real VPC peering, ExpressRoute, or Cloud Interconnect configuration.</p>
-          <p>The hub-and-spoke design places AWS at <code>localhost:4566</code> with Azure and GCP gateways on <code>:4577</code> and <code>:4588</code>. Cross-cloud calls return <code>403</code> until <code>/_loopback/interconnects/authorize</code> activates an attachment; chaos can then sever or slow live links. We ask whether this minimal trust model captures the failure modes multicloud teams actually debug in production.</p>
+          <p>The hub-and-spoke design places AWS at <code>localhost:4566</code> with Azure and GCP gateways on <code>:4577</code> and <code>:4588</code>. Cross-cloud calls return <code>403</code> until <code>/_loopback/interconnects/<span class="keep">authorize</span></code> activates an attachment; chaos can then sever or slow live links. We ask whether this minimal trust model captures the failure modes multicloud teams actually debug in production.</p>
         </div>
         <div class="theme-card reveal">
           <div class="theme-icon" aria-hidden="true">⬡</div>
@@ -275,7 +279,7 @@
             <h3>Checkable configuration controls on emulated resources</h3>
             <div class="story-body">
               <p><strong>Research direction.</strong> Express encryption-at-rest (S3 SSE-KMS, Blob Storage encryption scopes, Cloud Storage CMEK), network isolation boundaries, and interconnect authorize gates as declarative controls evaluated over emulator state — a ControlsDSL-style checker for local resources, not a vendor compliance product or a claim of SOC2 readiness.</p>
-              <p>Example control statements an agent or CI job could evaluate: "every S3 bucket in account X has default encryption enabled," "no cross-cloud attachment is authorized without an explicit <code>/_loopback/interconnects/authorize</code> record," "this Lambda's execution role cannot reach DynamoDB tables outside its prefix." The checker walks in-memory resource graphs and IAM attachments rather than calling external audit APIs.</p>
+              <p>Example control statements an agent or CI job could evaluate: "every S3 bucket in account X has default encryption enabled," "no cross-cloud attachment is authorized without an explicit <code>/_loopback/interconnects/<span class="keep">authorize</span></code> record," "this Lambda's execution role cannot reach DynamoDB tables outside its prefix." The checker walks in-memory resource graphs and IAM attachments rather than calling external audit APIs.</p>
               <p>Loopback-specific hook: interconnect 403 gates, snapshot export, and why-403 diagnostics give concrete pass/fail evidence. An agent provisions infra via MCP, runs the control checker, receives structured violations, fixes config, and re-runs — all before a human promotes the same Terraform to a real account. MapScout, Kani, and Amazon-internal compliance DSL are related industry work; they are not Loopback products.</p>
             </div>
           </div>
@@ -337,7 +341,7 @@
           <div>
             <h3>Authorize gates as a minimal model of cross-cloud trust</h3>
             <div class="story-body">
-              <p><strong>Working note.</strong> Cross-cloud calls return <code>403 AccessDenied</code> until <code>POST /_loopback/interconnects/authorize</code> activates an attachment between the AWS hub and an Azure or GCP peer. Attachment metadata persists across authorize/revoke cycles; chaos profiles can sever or slow authorized links without deleting the attachment record.</p>
+              <p><strong>Working note.</strong> Cross-cloud calls return <code>403 AccessDenied</code> until <code>POST /_loopback/interconnects/<span class="keep">authorize</span></code> activates an attachment between the AWS hub and an Azure or GCP peer. Attachment metadata persists across authorize/revoke cycles; chaos profiles can sever or slow authorized links without deleting the attachment record.</p>
               <p>This note explores whether a single boolean gate plus link-level chaos is sufficient to reproduce failure modes teams see with ExpressRoute outages, Cloud Interconnect partitions, and misconfigured peering — without simulating BGP, DNS forwarding, or private endpoint routing tables. Early multicloud integration tests suggest the model captures "link down" and "link slow" well; it may not capture partial routing asymmetry or split-horizon DNS.</p>
               <p>Practical guidance for now: treat interconnect 403 as "trust not established," use authorize for happy-path tests, and apply chaos for resilience tests. MCP interconnect tools and the console show attachment state so agents do not confuse IAM denials (why-403) with interconnect denials (403 before authorize).</p>
             </div>

@@ -64,6 +64,10 @@
     }
     a { color: inherit; text-decoration: none; }
     ::selection { background: var(--ring); color: #1a1205; }
+    /* A command too long for its line may break, so it is never cut off and never pushes a card wider.
+       .keep holds the last part of a command together, so the break falls after a slash. */
+    p code, li code, figcaption code { overflow-wrap: anywhere; }
+    .keep { white-space: nowrap; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
     .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
       color: var(--accent-strong); display: inline-flex; align-items: center; gap: 8px; }
@@ -490,7 +494,7 @@
         <div class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 7.6 10 10M17 7.6 14 10"/></svg></div>
           <h3>Multicloud interconnect</h3>
-          <p>Model cross-cloud connectivity like AWS Interconnect — cross-cloud calls return <code>403</code> until <code>/_loopback/interconnects/authorize</code> opens a link from the AWS hub to Azure or GCP.</p>
+          <p>Model cross-cloud connectivity like AWS Interconnect — cross-cloud calls return <code>403</code> until <code>/_loopback/interconnects/<span class="keep">authorize</span></code> opens a link from the AWS hub to Azure or GCP.</p>
           <p>Chaos can sever authorized links to test failover. No VPC peering, ExpressRoute, or Cloud Interconnect configuration required.</p>
         </div>
         <div class="feat reveal">
@@ -519,7 +523,7 @@
           <ul class="ic-steps">
             <li><span class="n">1</span><span><strong>Gated by default.</strong> Cross-cloud calls are denied with <code>403</code> until a link exists — and chaos rules can sever or slow a live link.</span></li>
             <li><span class="n">2</span><span><strong>One attachment.</strong> Create a <em>multicloud attachment</em> from the hub to <code>azure</code> or <code>gcp</code>.</span></li>
-            <li><span class="n">3</span><span><strong>Authorized.</strong> Gateways check <code>/_loopback/interconnects/authorize</code> and the same call now returns <code>200</code>.</span></li>
+            <li><span class="n">3</span><span><strong>Authorized.</strong> Gateways check <code>/_loopback/interconnects/<span class="keep">authorize</span></code> and the same call now returns <code>200</code>.</span></li>
           </ul>
         </div>
 
@@ -864,7 +868,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Automatic TLS via Let's Encrypt — zero cert wrangling</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Console protected by HTTP basic auth out of the box</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Optional per-cloud API endpoints on their own subdomains</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Landing page served at <code>/</code>, console at <code>/console</code></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Landing page served at <code>/</code>, console at <code>/console</code></span></li>
         </ul>
       </div>
     </div>
