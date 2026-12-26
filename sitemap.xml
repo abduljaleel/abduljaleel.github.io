@@ -32,4 +32,20 @@
     <loc>https://abduljaleel.xyz/loopbackcloud/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://abduljaleel.xyz/loopbackcloud/features/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://abduljaleel.xyz/loopbackcloud/blog/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://abduljaleel.xyz/loopbackcloud/research/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://abduljaleel.xyz/loopbackcloud/science/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

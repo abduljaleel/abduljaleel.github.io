@@ -365,7 +365,7 @@ const Mech = (() => {
 
   function drawHero(now) {
     if (!seen || !g) return;
-    const dt = clamp((now - last) / 1000, 0, .05), t = still.matches ? 1 : clamp((now - opened) / 1800, 0, 1), e = 1 - (1 - t) ** 4;
+    const dt = clamp((now - last) / 1000, 0, .05), t = still.matches ? 1 : clamp((now - opened) / 1200, 0, 1), e = 1 - (1 - t) ** 4;
     last = now; let moving = t < 1;
     train.parts.forEach((p, i) => {
       const goal = i === active && !still.matches ? 2.6 : 0;
@@ -387,7 +387,7 @@ const Mech = (() => {
       const mid = sum(g.z) / n, V = Mech.onto(train.V, train.ctx, g.W * .44, g.H), b = g.z[0] + train.parts[0].depth + .5, a = g.z[n - 1] - .7;
       train.paint(g.W * .44, g.H, g.z.map(h => mid + (h - mid) * (.3 + .7 * e)), a, b, ctx => { leaders(ctx); Mech.rod(V, PIVOT, a - .22, a); }); Mech.rod(V, PIVOT, b, b + .22);
     }
-    if (t === 1) index.classList.add('is-set');
+    if (t >= .75) index.classList.add('is-set'); // the names arrive with their leader lines
     if (moving || !current) turnHero();
   }
   const turnHero = framed(timed(drawHero));

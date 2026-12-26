@@ -11,6 +11,10 @@
 - [Wharf](https://abduljaleel.xyz/wharf/): A dock for your Managed Agents.
 - [X-Road](https://abduljaleel.xyz/X-Road/): Secure data exchange that watches, predicts, and explains itself.
 - [LoopbackCloud](https://abduljaleel.xyz/loopbackcloud/): The local cloud for AI agents — AWS, Azure and GCP on localhost.
+- [AgentBeing](https://agentbeing.vercel.app/): The platform that turns coding agents into real teammates.
+- [Cask](https://cask.build/): Git hosting at any scale.
+- [SkillScan](https://skillscanmcp.com/): Inspect agent skills before you install them.
+- [SuperGuardian](https://superguardian.org/): Compliance command centre for Australian super funds.
 - Strand DB: A database for agent context graphs.
 
 ## Studio
