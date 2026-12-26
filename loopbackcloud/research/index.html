@@ -43,6 +43,10 @@
     }
     a { color: inherit; text-decoration: none; }
     ::selection { background: var(--ring); color: #1a1205; }
+    /* A command too long for its line may break, so it is never cut off and never pushes a card wider.
+       .keep holds the last part of a command together, so the break falls after a slash. */
+    p code, li code, figcaption code { overflow-wrap: anywhere; }
+    .keep { white-space: nowrap; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
     .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
       color: var(--accent-strong); display: inline-flex; align-items: center; gap: 8px; }
@@ -201,7 +205,7 @@
           <h2>Interconnect authorize gate</h2>
           <div class="note-body">
             <p>Cross-cloud traffic is denied at the proxy layer by default. When an AWS Lambda function tries to reach Azure Blob Storage, or a GCP Cloud Function publishes to an AWS SQS queue, the interconnect gateway intercepts the request before it leaves the source cloud's emulator process. Without an active attachment, the caller receives a native-shaped <code>403 AccessDenied</code> — same shape SDKs expect from a missing VPC endpoint or denied resource policy.</p>
-            <p>An attachment record links the AWS hub to a peer cloud (<code>azure</code> or <code>gcp</code>). Creating the attachment is not enough: <code>POST /_loopback/interconnects/authorize</code> must mark it active before cross-boundary calls succeed. Revoking authorization returns the link to denied state without tearing down the attachment metadata — useful for testing gradual rollout and rollback.</p>
+            <p>An attachment record links the AWS hub to a peer cloud (<code>azure</code> or <code>gcp</code>). Creating the attachment is not enough: <code>POST /_loopback/interconnects/<span class="keep">authorize</span></code> must mark it active before cross-boundary calls succeed. Revoking authorization returns the link to denied state without tearing down the attachment metadata — useful for testing gradual rollout and rollback.</p>
             <p>Chaos profiles apply independently to authorized links: inject latency, drop packets, or sever the link entirely while in-process services on each cloud keep running. This minimal model reproduces partition and failover behavior teams see with ExpressRoute outages or misconfigured peering, without simulating full BGP stacks or requiring real cloud accounts.</p>
           </div>
           <div class="note-topics">
