@@ -157,11 +157,47 @@ html:not(.js) .js-only,.js:not(.ready) .job:not(#ax-job){display:none}
 .next .spot{text-align:center}
 .next h2{font-weight:600;font-size:clamp(40px,5.6vw,88px);line-height:1;letter-spacing:-.032em;text-wrap:balance}
 .next p{font-size:22px;max-width:40ch;margin:16px 0 24px}
-footer{background:var(--ink);color:#fff}
-footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 26px;padding-block:20px}
-footer ul{display:flex;flex-wrap:wrap;margin-inline:-12px}
-footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:12px}
+
+/* Predictions for 2027, on a metal wheel. wheel.js turns it. */
+footer{background:#0b1228;color:#fff;--gilt:#f3d7a0}
 footer :focus-visible{outline-color:var(--board)}
+.ahead{position:relative;overflow:clip;padding-block:clamp(56px,6vw,96px) 34px}
+.ahead h2{font-weight:600;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.032em;text-wrap:balance}
+.lead p{font-size:21px;line-height:1.35;margin-top:14px;color:#ccd5e6;text-wrap:balance}
+.bets{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:34px clamp(28px,5vw,90px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.bets li{border-top:2px solid var(--gilt);padding-top:18px}
+.bets h3{font-weight:600;font-size:clamp(27px,2.7vw,38px);line-height:1.1;letter-spacing:-.018em;text-wrap:balance}
+.bets h3 span{color:var(--gilt)}
+.bets h3 span::after{content:"."}
+.bets p{margin-top:12px;line-height:1.42;color:#dfe5f1;max-width:34em}
+.bets .wrong{color:#fff}
+.bets .wrong b{font-weight:600;color:var(--gilt)}
+.bets a,.thanks a{color:#fff;text-underline-offset:.2em}
+.thanks{margin-top:44px;color:#ccd5e6;font-size:18px;line-height:1.5}
+.ahead .btn{background:var(--gilt);border-color:var(--gilt);color:#0b1228}
+.ahead .btn.line{background:none;color:#fff;border-color:#8a96b8}
+.wheel{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;margin-top:18px}
+.wheel.held{cursor:grabbing}
+.wheel canvas{position:absolute;left:0;top:0;pointer-events:none;max-width:none}
+.wheel canvas+canvas{z-index:2}
+.wheel button{position:absolute;left:0;top:0;width:var(--coin,54px);height:var(--coin,54px);padding:0;border:3px solid var(--gilt);border-radius:50%;background:#0b1228;color:#fff;font-family:inherit;font-weight:600;font-size:25px;line-height:1;cursor:pointer}
+.wheel button::before{content:"";position:absolute;inset:-11px;border-radius:50%}
+.wheel button:hover{background:#22356f}
+.wheel button.lit{background:#fffaf0;color:#0b1228;border-color:#d92d1c}
+.spun:not(.listed) .bets{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.spun:not(.listed) .bets li{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.spun:not(.listed) .bets li.on{visibility:visible;opacity:1;transform:none}
+.wheel i{position:absolute;z-index:1;height:2px;background:var(--gilt);pointer-events:none}
+.wheel i[hidden],.listed .wheel{display:none}
+@media(min-width:1000px){
+  .spun:not(.listed) .lead,.spun:not(.listed) .bets,.spun:not(.listed) .acts{max-width:clamp(400px,36vw,560px)}
+  .spun:not(.listed) .lead p{max-width:22em}
+  .wheel{position:absolute;margin:0;top:0;right:0;left:calc(max(0px,(100vw - 1560px)/2) + var(--edge) + clamp(400px,36vw,560px))}
+}
+.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 26px;padding-block:18px;border-top:1px solid #2b3863}
+.base ul{display:flex;flex-wrap:wrap;margin-inline:-12px}
+.base a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:12px}
+@media(prefers-reduced-motion:reduce){.spun:not(.listed) .bets li{transition:none;transform:none}}
 
 @media(max-width:959px){
   .hero{grid-template-columns:1fr;gap:14px}
