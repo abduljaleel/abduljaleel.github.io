@@ -1,0 +1,40 @@
+# Puts new Medium articles on the homepage calendar, once a day.
+# To run it now: Actions, "New articles on the calendar", "Run workflow".
+name: New articles on the calendar
+
+on:
+  schedule:
+    - cron: '37 0 * * *' # 00:37 UTC, late morning in Melbourne
+  workflow_dispatch:
+  pull_request: # a trial run that saves nothing
+    paths: ['.github/workflows/articles.yml', '.github/scripts/articles.mjs']
+
+permissions:
+  contents: write # save the updated page
+  pages: write # ask GitHub to publish it
+
+concurrency:
+  group: articles-${{ github.ref }}
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read Medium and update the page
+        run: |
+          node .github/scripts/articles.mjs
+          git diff --stat
+      - name: Save and publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then echo "Nothing new today."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add the latest articles to the calendar' -- index.html
+          git push
+          # GitHub doesn't publish by itself after a job's own commit, so ask it to.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
