@@ -36,6 +36,7 @@
   <script src="assets/home.js" defer></script>
   <script src="assets/machine.js" defer></script>
   <script src="assets/calendar.js" defer></script>
+  <script src="assets/wheel.js" defer></script>
 
   <script type="application/ld+json">
 {
@@ -641,7 +642,80 @@
     </div></section>
   </main>
 
-  <footer><div class="in">
+  <footer>
+    <section class="ahead" id="predictions" aria-labelledby="ahead"><div class="in">
+      <div class="lead"><h2 id="ahead">Ten predictions for 2027</h2>
+      <p>Each one says how it could turn out wrong.</p></div>
+      <!-- assets/wheel.js puts these ten on a wheel. Without it they are a plain list. -->
+      <div class="wheel js-only"></div>
+      <ol class="bets">
+        <li class="on">
+          <h3><span>1</span> Switching agents off becomes someone’s job</h3>
+          <p>Companies spent 2026 launching agents. In 2027 they’ll hire people to retire them safely.</p>
+          <p class="wrong"><b>I’m wrong if</b> no large company advertises that job by December.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/why-turning-off-an-ai-agent-is-harder-than-turning-off-a-server-798fbcaf0fa2">Why Turning Off an AI Agent Is Harder Than Turning Off a Server</a></p>
+        </li>
+        <li>
+          <h3><span>2</span> Agents get permissions that expire</h3>
+          <p>An agent will be given access for one task, and lose it when the task ends.</p>
+          <p class="wrong"><b>I’m wrong if</b> none of the big clouds makes expiring access the default for agents.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/when-your-holiday-code-freeze-leaves-the-agents-holding-the-keys-346bb52c43e6">When Your Holiday Code Freeze Leaves the Agents Holding the Keys</a></p>
+        </li>
+        <li>
+          <h3><span>3</span> A setup guide causes a major breach</h3>
+          <p>Coding agents now follow install instructions written in plain English. Attackers can write plain English too.</p>
+          <p class="wrong"><b>I’m wrong if</b> no major breach is traced to a page that an agent was told to follow.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/when-the-install-guide-becomes-a-sentence-for-your-agent-6afcfaa6f4e3">When the Install Guide Becomes a Sentence for Your Agent</a></p>
+        </li>
+        <li>
+          <h3><span>4</span> Instruction files get a compiler</h3>
+          <p>The plain-English files that steer agents keep growing formats and rules. Next comes a tool that rejects a bad one.</p>
+          <p class="wrong"><b>I’m wrong if</b> no popular coding tool refuses to run because of a mistake in an instruction file.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/are-agent-instruction-files-growing-into-a-programming-language-c8fe5beb86de">Are Agent Instruction Files Growing Into a Programming Language?</a></p>
+        </li>
+        <li>
+          <h3><span>5</span> Code starts arriving with its proof</h3>
+          <p>Machine-checked proofs got far cheaper in 2026. Payments and access rules will be the first everyday code to use them.</p>
+          <p class="wrong"><b>I’m wrong if</b> no major code host shows a proof check next to the tests.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/how-much-of-an-agents-rulebook-does-aws-greenlight-actually-prove-76b77f77d98d">How Much of an Agent’s Rulebook Does AWS Greenlight Actually Prove?</a></p>
+        </li>
+        <li>
+          <h3><span>6</span> Alarm drills become as normal as fire drills</h3>
+          <p>Companies will fake an agent failure on purpose, to find out whether anyone notices.</p>
+          <p class="wrong"><b>I’m wrong if</b> no regulator or big auditor asks to see the results of one.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/the-trick-airport-security-uses-to-test-its-own-alarms-20b1dda361fa">The Trick Airport Security Uses to Test Its Own Alarms</a></p>
+        </li>
+        <li>
+          <h3><span>7</span> Moving between clouds takes weeks</h3>
+          <p>Agents can now move the code. What holds you in place will be your data and your contract.</p>
+          <p class="wrong"><b>I’m wrong if</b> no well-known company moves a major system this way.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/what-amds-agent-ported-cuda-projects-say-about-where-switching-costs-live-a2087c3665d7">What AMD’s Agent-Ported CUDA Projects Say About Where Switching Costs Live</a></p>
+        </li>
+        <li>
+          <h3><span>8</span> The cloud comes home to your laptop</h3>
+          <p>Agents need somewhere safe to make mistakes, so they’ll practise on a local copy before they touch the real thing.</p>
+          <p class="wrong"><b>I’m wrong if</b> the leading coding agents still need a live cloud account to test against.</p>
+          <p>More on this: <a href="https://abduljaleel.xyz/loopbackcloud/">abduljaleel.xyz/loopbackcloud</a></p>
+        </li>
+        <li>
+          <h3><span>9</span> Every answer needs a receipt</h3>
+          <p>Buyers will ask where an agent got each fact, when, and how sure it was.</p>
+          <p class="wrong"><b>I’m wrong if</b> no big buyer makes sources a condition of the contract.</p>
+          <p>More on this: <a href="https://abduljaleel.xyz/stranddb/">abduljaleel.xyz/stranddb</a></p>
+        </li>
+        <li>
+          <h3><span>10</span> Public leaderboards stop selling models</h3>
+          <p>Buyers will test agents on their own work instead of trusting someone else’s score.</p>
+          <p class="wrong"><b>I’m wrong if</b> December’s big model launches still open with a benchmark chart.</p>
+          <p>More on this: <a href="https://abduljaleelkavungal.medium.com/leaderboard-theater-openai-quietly-stopped-believing-its-own-benchmark-93d3801fd67a">Leaderboard Theater: OpenAI Quietly Stopped Believing Its Own Benchmark</a></p>
+        </li>
+      </ol>
+      <p class="acts js-only"><button class="btn" type="button" data-next>Next prediction</button><button class="btn line" type="button" data-all aria-pressed="false">Show all ten</button></p>
+      <p class="said" aria-live="polite"></p>
+      <p class="thanks">What got me thinking: <a href="https://a16zfrontier.com/posts/article/big-ideas-2027/">a16z Frontier’s big ideas</a>, <a href="https://www.allthingsdistributed.com/2026/11/tech-predictions-for-2027-and-beyond.html">Werner Vogels’ predictions</a> and <a href="https://predictions.vc/">predictions.vc</a>.</p>
+    </div></section>
+
+  <div class="in base">
     <p>© 2026 Abdul Jaleel Kavungal. Built in Melbourne.</p>
     <ul>
       <li><a href="https://github.com/abduljaleel">GitHub</a></li>

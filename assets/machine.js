@@ -118,6 +118,12 @@ const Mech = (() => {
       return [S(ratchet(.98, 26, .11), [hub, ...range(4).map(i => rev(spin(shift(shield, 0, .56), i / 4 * TAU)))], 0, .14, f), ...seat(.14, .09, .24)];
     },
   };
+  // The year wheel, in the footer: ten seats on a toothed ring, with planet wheels turning inside it.
+  parts.year = f => [S(gear(1, 120, .034), [rev(gear(.66, 84, -.03)), ...range(60).map(i => bore(i % 6 ? .011 : .02, ...pt(.735, i / 60 * TAU), 10))], 0, .06, f, { nest: [
+    ...range(6).map(i => S(gear(.18, 23, .03), [bore(.045, 0, 0, 14), ...range(5).map(j => bore(.026, ...pt(.1, j / 5 * TAU), 10))], .012, .05, 'steel', { at: pt(.483, i / 6 * TAU) })),
+    S(gear(.306, 39, .03), [], .012, .06, 'blue')] })];
+  parts.pinion = f => [S(gear(20 / 120, 20, .034), [bore(.03, 0, 0, 16), ...range(5).map(j => bore(.022, ...pt(.092, j / 5 * TAU), 10))], 0, .075, f)];
+  parts.bed = f => [S(circle(1.09, 120), [rev(circle(.93, 120))], 0, .035, f)];
   // The foot of the shaft: a ruby bearing set in a steel plate, as under a watch pivot.
   parts.bearing = f => [S(circle(.52), [], 0, .1, f, { etch: .4 }), S(circle(.27, 48), [], .1, .16, 'gilt'), S(circle(.19, 40), [], .16, .18, 'jewel', { flat: 1 })];
   // Any work without a part of its own is given a plain wheel.
