@@ -3,7 +3,7 @@
 (() => {
   const pad = document.querySelector('.pad'), hang = pad.querySelector('.hang'), stack = pad.querySelector('.leaves');
   const leaves = [...stack.querySelectorAll('.leaf')], links = [...document.querySelectorAll('.dated a')];
-  const tearing = pad.querySelector('[data-tear]'), untear = pad.querySelector('[data-untear]'), said = pad.querySelector('.said');
+  const year = pad.querySelector('.bar span'), tearing = pad.querySelector('[data-tear]'), untear = pad.querySelector('[data-untear]'), said = pad.querySelector('.said');
   const still = matchMedia('(prefers-reduced-motion: reduce)'), last = leaves.length - 1;
   let at = 0;
 
@@ -16,6 +16,7 @@
     at = i;
     leaves.forEach((leaf, k) => { leaf.classList.toggle('on', k === i); leaf.classList.toggle('under', k === i + 1); leaf.inert = k !== i; });
     links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    year.textContent = leaves[i].dataset.date.slice(-4);
     stack.style.setProperty('--left', last - i);
     stack.classList.toggle('torn', i > 0);
     tearing.textContent = i === last ? 'Put them all back' : 'Tear off this page';
@@ -50,7 +51,7 @@
     reset(leaves[i]); set(i);
     if (forward) fall(top, from, side); else { reset(top); rise(leaves[i]); }
   }
-  const say = () => { said.textContent = leaves[at].querySelector('.when b').textContent + ' December: ' + leaves[at].querySelector('.name').textContent; };
+  const say = () => { said.textContent = `${leaves[at].dataset.date}: ${leaves[at].querySelector('.name').textContent}`; };
 
   tearing.addEventListener('click', () => { go(at === last ? 0 : at + 1); say(); });
   untear.addEventListener('click', () => { go(at - 1); say(); if (untear.hidden) tearing.focus(); });
