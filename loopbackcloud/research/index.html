@@ -176,8 +176,8 @@
           <div class="note-id">NOTE-001</div>
           <h2>In-process vs Docker-backed engines</h2>
           <div class="note-body">
-            <p>Most of Loopback's 117 emulated services run as fast in-process handlers inside the GraalVM-native emulator binary. Shared in-memory state keeps latency low — list-table calls complete in microseconds — and makes snapshots trivial: export serializes the same stores the handlers read and write. This is the default path for S3, DynamoDB, SQS, IAM, Blob Storage, Pub/Sub, and dozens of other wire-compatible APIs.</p>
-            <p>Services marked with a dot on the Features page escalate to Docker-backed engines when fidelity demands real processes: Lambda runs in containerized runtimes, RDS spins up actual Postgres, OpenSearch launches real nodes, EKS and GKE talk to local cluster APIs, Cosmos DB and Azure SQL use real database containers. The router selects the backend per service at request time; SDKs, CLIs, and IaC see identical API shapes and error codes either way.</p>
+            <p>Most of Loopback's 117 emulated services run as fast in-process handlers inside the emulator process. Shared in-memory state keeps latency low — list-table calls complete in microseconds — and makes snapshots trivial: export serializes the same stores the handlers read and write. This is the default path for S3, DynamoDB, SQS, IAM, Blob Storage, Pub/Sub, and dozens of other wire-compatible APIs.</p>
+            <p>Services marked with a dot on the Features page escalate to Docker-backed engines when fidelity demands real processes: Lambda runs in containerized runtimes, RDS spins up actual Postgres, OpenSearch launches real nodes, EKS talks to a local cluster API, Cosmos DB and Azure SQL use real database containers. The router selects the backend per service at request time; SDKs, CLIs, and IaC see identical API shapes and error codes either way.</p>
             <p>The engineering trade-off is explicit: in-process for speed and determinism in CI, Docker when behavioral semantics depend on a real runtime or database engine. Compatibility tests exercise both paths against production SDKs so regressions surface before users hit them.</p>
           </div>
           <div class="note-topics">
@@ -190,7 +190,7 @@
           <div class="note-id">NOTE-002</div>
           <h2>MCP tool surface design</h2>
           <div class="note-body">
-            <p>The built-in MCP server at <code>/_loopback/mcp</code> exposes <strong>85 tools</strong> — 42 AWS, 24 Azure, 19 GCP — grouped by cloud and concern rather than by raw API surface area. Inspect tools list and describe resources with stable, typed arguments. Provision tools create, update, and delete with idempotent-friendly names. Lab tools drive chaos profiles, virtual clock advance/freeze, Cost Lab reads, snapshot export/import, interconnect authorize, and offline GenAI invocation.</p>
+            <p>The built-in MCP server at <code>/_loopback/mcp</code> exposes <strong>121 tools</strong> — 78 AWS, 24 Azure, 19 GCP — grouped by cloud and concern rather than by raw API surface area. Inspect tools list and describe resources with stable, typed arguments. Provision tools create, update, and delete with idempotent-friendly names. Lab tools drive chaos profiles, virtual clock advance/freeze, Cost Lab reads, snapshot export/import, interconnect authorize, and offline GenAI invocation.</p>
             <p>Each tool maps to an internal <code>/_loopback/*</code> endpoint or a cloud-native API call the emulator already implements. Responses are structured JSON (resource IDs, ARNs, error codes, meter readings) — never shell stdout — so agents chain operations without regex parsing. A representative sequence: <code>create_bucket</code> → <code>set_chaos</code> on DynamoDB → <code>advance_clock</code> by 30 days → <code>get_costs</code> → <code>export_snapshot</code>.</p>
             <p>Design invariant: MCP, the unified console, and direct curl hit the same state. Tool schemas are curated to reduce hallucinated resource names and impossible argument combinations — an intentional trade-off against giving agents unrestricted raw SDK access. See the Science hub for open questions on where that boundary should sit long term.</p>
           </div>
@@ -248,7 +248,7 @@
           <div class="note-body">
             <p>The Cost Lab hooks into service-level operation counters maintained by each emulated service — S3 PUT/GET/LIST, Lambda invocations, DynamoDB read/write capacity units, Bedrock token usage through the offline GenAI gateway, and Azure/GCP analogs. Counters multiply against published pricing tables per cloud; <code>/_loopback/costs</code> returns run rate, month-to-date totals, and per-service breakdowns, while <code>/_loopback/costs/whatif</code> projects scaled spend over future months.</p>
             <p>Because the meter reads the same virtual clock as TTL and schedule logic, advancing time via <code>/_loopback/clock/advance</code> accrues cost in lockstep with expiry events. Freeze the clock at month-end and the meter shows a full month of spend without waiting on wall time — essential for agent loops that need to learn cost consequences of provisioning decisions.</p>
-            <p>The broader design goal: agents (and the humans supervising them) should provision, break, and learn against real API shapes with zero blast radius. Every control plane — MCP tools, the unified console, direct <code>/_loopback/*</code> curl, and native SDKs — is a first-class interface to the same emulator state, not an afterthought layered on a CLI wrapper. SigV4, interconnect 403 gates, snapshots, and offline GenAI exist so agent workflows encounter production-shaped constraints locally before they touch a real account.</p>
+            <p>The broader design goal: agents (and the humans supervising them) should provision, break, and learn against real API shapes without touching a real cloud account. Every control plane — MCP tools, the unified console, direct <code>/_loopback/*</code> curl, and native SDKs — is a first-class interface to the same emulator state, not an afterthought layered on a CLI wrapper. SigV4, interconnect 403 gates, snapshots, and offline GenAI exist so agent workflows encounter production-shaped constraints locally before they touch a real account.</p>
           </div>
           <div class="note-topics">
             <span class="note-topic">Cost Lab</span>
@@ -296,6 +296,7 @@
     </div>
     <div class="wrap foot" style="margin-top:18px">
       <p class="note">The entire cloud, looped back to <code style="font-family:var(--mono)">127.0.0.1</code></p>
+      <p class="note">Based on <a href="https://github.com/floci-io/floci">Floci</a> by Hector Ventura, used under the <a href="https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE">MIT License</a>.</p>
     </div>
   </footer>
 

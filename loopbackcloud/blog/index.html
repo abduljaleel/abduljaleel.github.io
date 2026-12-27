@@ -187,9 +187,9 @@
           </div>
           <h2>One command, three clouds</h2>
           <div class="post-body">
-            <p>Loopback Cloud boots AWS (<code>localhost:4566</code>), Azure (<code>localhost:4577</code>), and GCP (<code>localhost:4588</code>) from a single <code>docker compose up</code>. The stack ships as a GraalVM native image with a ~24&nbsp;ms cold start and ~13&nbsp;MiB idle footprint — fast enough to spin up fresh in every CI job, demo, or agent session without waiting on a heavyweight container farm.</p>
+            <p>Loopback Cloud boots AWS (<code>localhost:4566</code>), Azure (<code>localhost:4577</code>), and GCP (<code>localhost:4588</code>) from a single Compose file, <code>docker-compose.multicloud.yml</code>, built from the repository. Each emulator is one process, so you can start a fresh one for every CI job, demo, or agent session.</p>
             <p>Point the AWS, Azure, and GCP SDKs, CLIs, Terraform, CDK, and OpenTofu at those loopback endpoints and they behave like production: SigV4-signed requests on AWS, Resource Manager templates on Azure, gcloud and client libraries on GCP. Credentials can be anything non-empty — there is no account, no auth token, and no outbound telemetry. Fake keys are fine; the emulator accepts them and enforces IAM locally.</p>
-            <p>Most services run as fast in-process handlers inside the emulator binary. Services that need real container fidelity — Lambda, RDS, OpenSearch, EKS, Cosmos DB, GKE, and others marked with a dot on the Features page — spin up Docker-backed engines on demand. Clients see identical API shapes either way, so your integration tests do not care which backend is underneath.</p>
+            <p>Most services run as fast in-process handlers inside the emulator binary. Services that need real container fidelity — Lambda, RDS, OpenSearch, EKS, Cosmos DB, and others marked with a dot on the Features page — spin up Docker-backed engines on demand. Clients see identical API shapes either way, so your integration tests do not care which backend is underneath.</p>
           </div>
           <span class="post-read">Read more
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -201,10 +201,10 @@
             <time class="post-date" datetime="2026-02-18">2026-02-18</time>
             <span class="post-tag lab">MCP</span>
           </div>
-          <h2>Agent-native: 85 MCP tools across three clouds</h2>
+          <h2>Agent-native: 121 MCP tools across three clouds</h2>
           <div class="post-body">
-            <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents inspect, provision, and stress real infra — <strong>42 AWS / 24 Azure / 19 GCP</strong> tools grouped by cloud and concern: inspect (list and describe resources), provision (create, update, delete), and labs (chaos, clock, cost, snapshots, interconnect, GenAI). Connect with <code>claude mcp add --transport http loopback http://localhost:4566/<span class="keep">_loopback/mcp</span></code> or any MCP client that speaks HTTP.</p>
-            <p>Each tool maps to an internal <code>/_loopback/*</code> or cloud-native API call and returns structured JSON — not CLI stdout — so agents can chain operations reliably. A typical agent workflow: create an S3 bucket, attach a chaos profile that injects <code>ThrottlingException</code>, fast-forward the virtual clock thirty days, read the Cost Lab meter, export a snapshot, and invoke Bedrock Converse through the offline GenAI gateway. Zero spend, zero blast radius, zero API keys.</p>
+            <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents inspect, provision, and stress real infra — <strong>78 AWS / 24 Azure / 19 GCP</strong> tools grouped by cloud and concern: inspect (list and describe resources), provision (create, update, delete), and labs (chaos, clock, cost, snapshots, interconnect, GenAI). Connect with <code>claude mcp add --transport http loopback http://localhost:4566/<span class="keep">_loopback/mcp</span></code> or any MCP client that speaks HTTP.</p>
+            <p>Each tool maps to an internal <code>/_loopback/*</code> or cloud-native API call and returns structured JSON — not CLI stdout — so agents can chain operations reliably. A typical agent workflow: create an S3 bucket, attach a chaos profile that injects <code>ThrottlingException</code>, fast-forward the virtual clock thirty days, read the Cost Lab meter, export a snapshot, and invoke Bedrock Converse through the offline GenAI gateway. No spend, no real accounts, no API keys.</p>
             <p>The same control planes are reachable from the unified console at <code>/_loopback/console</code> and from direct curl against <code>/_loopback/*</code>. MCP is not a separate product bolted on — it is a first-class interface to the same emulator state that your SDKs and CLIs already hit.</p>
           </div>
           <span class="post-read">Read more
@@ -316,6 +316,7 @@
     </div>
     <div class="wrap foot" style="margin-top:18px">
       <p class="note">The entire cloud, looped back to <code style="font-family:var(--mono)">127.0.0.1</code></p>
+      <p class="note">Based on <a href="https://github.com/floci-io/floci">Floci</a> by Hector Ventura, used under the <a href="https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE">MIT License</a>.</p>
     </div>
   </footer>
 

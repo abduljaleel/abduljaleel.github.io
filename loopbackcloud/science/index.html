@@ -209,7 +209,7 @@
         <div class="theme-card reveal">
           <div class="theme-icon" aria-hidden="true">◎</div>
           <h3>Emulation fidelity</h3>
-          <p>When does in-process emulation suffice, and when must a service spin up real Docker containers? Loopback marks Docker-backed engines with a dot on the Features page — Lambda, RDS, OpenSearch, EKS, Cosmos DB, GKE, and similar workloads where container or database fidelity changes test outcomes.</p>
+          <p>When does in-process emulation suffice, and when must a service spin up real Docker containers? Loopback marks Docker-backed engines with a dot on the Features page — Lambda, RDS, OpenSearch, EKS, Cosmos DB, and similar workloads where container or database fidelity changes test outcomes.</p>
           <p>We study how to measure wire-protocol correctness against production SDKs and CLIs across 117 services without claiming parity we cannot prove. Compatibility tests exercise both in-process and Docker paths; the research question is whether we can publish a predictable fidelity tier per service — wire shape, behavioral semantics, isolation level — so users know what will match production before they deploy.</p>
         </div>
         <div class="theme-card reveal">
@@ -240,7 +240,7 @@
           <div class="theme-icon" aria-hidden="true">⊢</div>
           <h3>Automated reasoning</h3>
           <p>Formal methods over emulated cloud state — derive least-privilege IAM from observed SigV4 traffic, check encryption/isolation/interconnect controls on resources, and answer schema-aware queries for agents over MCP and the unified console.</p>
-          <p>These are research directions and lab proposals, not shipped features. Loopback's replayable, zero-blast-radius sandbox is the enabling substrate: deterministic policy replay, exportable snapshots, and typed resource schemas make local verification possible where production accounts cannot.</p>
+          <p>These are research directions and lab proposals, not shipped features. Loopback's replayable local sandbox is the enabling substrate: deterministic policy replay, exportable snapshots, and typed resource schemas make local verification possible where production accounts cannot.</p>
         </div>
       </div>
     </div>
@@ -326,7 +326,7 @@
           <div>
             <h3>The fidelity spectrum: when is “close enough” actually close enough?</h3>
             <div class="story-body">
-              <p><strong>Research direction.</strong> Most Loopback services run in-process for speed; Docker-backed engines handle Lambda, RDS, OpenSearch, EKS, Cosmos DB, GKE, and similar workloads where container or database fidelity changes test outcomes. Users today infer fidelity from the dot marker on the Features page — but that is informal.</p>
+              <p><strong>Research direction.</strong> Most Loopback services run in-process for speed; Docker-backed engines handle Lambda, RDS, OpenSearch, EKS, Cosmos DB, and similar workloads where container or database fidelity changes test outcomes. Users today infer fidelity from the dot marker on the Features page — but that is informal.</p>
               <p>An open research question: can we formalize a fidelity tier per service — wire shape (headers, error codes, pagination), behavioral semantics (eventual consistency, TTL sweep timing), container isolation (real Postgres vs. in-memory stub) — and publish a predictable contract about what will and won't match production? Compatibility tests already run against AWS, Azure, and GCP SDKs; the gap is communicating results as user-facing tiers rather than pass/fail logs in CI.</p>
               <p>Agent implications: an agent choosing between in-process DynamoDB and Docker-backed RDS needs to know whether its integration test proves anything about production latency or isolation. Tier labels would let MCP tools annotate responses ("this result is wire-compatible only") so agent planners do not over-trust local behavior.</p>
             </div>
@@ -356,7 +356,7 @@
           <div>
             <h3>Do agents need cloud-native APIs or purpose-built tool schemas?</h3>
             <div class="story-body">
-              <p><strong>Open question.</strong> Loopback exposes 85 MCP tools mapped to internal <code>/_loopback/*</code> and cloud-native endpoints, while simultaneously accepting raw SDK and SigV4 traffic against the same emulator. Agents could theoretically call <code>aws s3 mb</code> via shell, use boto3 through a code tool, or invoke curated MCP provision tools — all against <code>localhost:4566</code>.</p>
+              <p><strong>Open question.</strong> Loopback exposes 121 MCP tools mapped to internal <code>/_loopback/*</code> and cloud-native endpoints, while simultaneously accepting raw SDK and SigV4 traffic against the same emulator. Agents could theoretically call <code>aws s3 mb</code> via shell, use boto3 through a code tool, or invoke curated MCP provision tools — all against <code>localhost:4566</code>.</p>
               <p>For agent reliability, is a curated tool surface (inspect, provision, lab) strictly better than raw SDK access? Early evidence from agent demos suggests structured JSON tools reduce hallucinated bucket names, wrong regions, and retry storms on permanent failures — but curated schemas lag new services and may hide legitimate edge-case APIs agents need for advanced workflows.</p>
               <p>A plausible middle path: keep curated tools as the default agent interface, expose optional "escape hatch" tools that proxy arbitrary signed requests with why-403 on denial, and use schema-aware queries (see Automated reasoning lab) for complex inspect operations. No verdict yet — feedback from agent builders running Loopback in CI will shape the boundary.</p>
             </div>
@@ -457,6 +457,7 @@
     </div>
     <div class="wrap foot" style="margin-top:18px">
       <p class="note">The entire cloud, looped back to <code style="font-family:var(--mono)">127.0.0.1</code></p>
+      <p class="note">Based on <a href="https://github.com/floci-io/floci">Floci</a> by Hector Ventura, used under the <a href="https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE">MIT License</a>.</p>
     </div>
   </footer>
 
