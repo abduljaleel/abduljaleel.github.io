@@ -16,7 +16,7 @@ code{font:500 .87em var(--mono);background:var(--pale);padding:.12em .4em;border
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px}.skip:focus{left:20px;top:12px;background:#fff;padding:10px;z-index:9}
 .top{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;min-height:76px;position:relative;z-index:3}
-.logo{display:flex;align-items:center;gap:11px;font:800 23px var(--h);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo{display:flex;align-items:center;min-height:44px;gap:11px;font:800 23px var(--h);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
 .top nav{display:flex;align-items:center}.top nav a{font-weight:600;padding:11px 13px;text-decoration:none;border-radius:99px}.top nav a:hover,.top nav a[aria-current]{background:#fff}
 .top nav .go{background:var(--ink);color:#fff}.top nav .go:hover{background:#fff;color:var(--ink)}
 .btn{display:inline-block;font:700 18px var(--h);background:var(--ink);color:#fff;text-decoration:none;padding:15px 26px;border-radius:99px;border:0}.btn:hover{background:var(--coral);color:var(--ink)}
@@ -44,7 +44,7 @@ main section{padding-block:clamp(48px,6vw,88px)}.labs-grid,.posts-grid,.notes-gr
 .post-card h2,.note-card h2,.story-card h3,.story-card h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:12px 0 0}
 .post-card:first-child,.note-card:first-child{grid-column:1/-1;background:var(--ink);color:#fff}.post-card:first-child code,.note-card:first-child code{background:#1d3a75}
 .post-card:first-child .post-body,.note-card:first-child .note-body{columns:2;column-gap:40px}.post-card:first-child p,.note-card:first-child p{break-inside:avoid}
-.post-body p,.note-body p,.story-body p{margin-top:14px}
+.post-body p,.note-body p,.story-body p{margin-top:14px;overflow-wrap:break-word}
 .post-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;font-weight:600}
 .note-id,.note-topics{font-size:15px;font-weight:600}.note-topics{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:20px}
 .featured-list{display:grid;gap:20px}.story-card{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 40px}.story-card h2,.story-card h3{margin-top:0}

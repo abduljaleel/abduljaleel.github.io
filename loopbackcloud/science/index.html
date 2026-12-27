@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loopback Cloud Science — research hub</title>
-  <meta name="description" content="The Loopback Cloud science hub — research directions on emulation fidelity, multicloud interconnect, agent tooling, offline GenAI gateways, and control-plane labs for local cloud sandboxes." />
+  <title>Research directions | Loopback Cloud</title>
+  <meta name="description" content="Research directions behind Loopback Cloud: emulation fidelity, cross-cloud connectivity, tools for agents, offline GenAI gateways and labs for cost, chaos and time." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#62c6ff" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abduljaleel.xyz/loopbackcloud/science/" />
-  <meta property="og:title" content="Loopback Cloud Science — research hub" />
+  <meta property="og:title" content="Research directions | Loopback Cloud" />
   <meta property="og:description" content="Research directions and design inquiries for local multicloud emulation — fidelity, interconnect, agents, GenAI gateways, and lab control planes." />
   <meta property="og:image" content="https://abduljaleel.xyz/loopbackcloud/assets/og-image.png" />
 
@@ -28,9 +28,9 @@
 
   <div class="page-hero">
     <div class="wrap">
-      <h1>Advancing the science of local clouds.</h1>
-      <p>A research hub for the questions behind Loopback Cloud — how to emulate multicloud systems faithfully, make them agent-native, and turn a laptop into a rigorous testbed.</p>
-      <p class="hero-sub">These are research directions and working notes, not published papers. Speculative topics are labeled clearly.</p>
+      <h1>Advancing the science of local clouds</h1>
+      <p>The open questions behind Loopback Cloud: how to emulate three clouds faithfully, design them for agents and turn a laptop into a rigorous testbed.</p>
+      <p class="hero-sub">These are research directions and working notes, not published papers. Speculative topics are labelled.</p>
     </div>
   </div>
 
@@ -56,20 +56,20 @@
         <div class="theme-card">
           <div class="theme-icon" aria-hidden="true">⬡</div>
           <h3>Agent tooling &amp; MCP</h3>
-          <p>Designing tool surfaces that let AI agents provision, inspect, and stress infra safely over <code>/_loopback/mcp</code>. A set of 121 curated tools — inspect, provision, chaos, clock, cost, snapshots, interconnect, GenAI — return structured JSON instead of CLI stdout.</p>
+          <p>Designing tool surfaces that let AI agents provision, inspect, and stress infra safely over <code>/_loopback/mcp</code>. A set of 121 curated tools for inspection, provisioning, chaos, the clock, costs, links and GenAI return structured JSON instead of CLI stdout.</p>
           <p>We study whether curated MCP schemas reduce hallucinated ARNs and failed retries compared to giving agents unrestricted SDK access, and how tool design should evolve as emulator coverage grows across AWS, Azure, and GCP.</p>
         </div>
         <div class="theme-card">
           <div class="theme-icon" aria-hidden="true">◈</div>
           <h3>Offline GenAI gateways</h3>
-          <p>Unifying Bedrock Converse/InvokeModel, Azure OpenAI chat completions, and Vertex predict/streamGenerateContent behind one offline gateway — deterministic canned responses, Ollama backends, or token-cost simulation wired to the Cost Lab.</p>
+          <p>Unifying Bedrock Converse/InvokeModel, Azure OpenAI chat completions, and Vertex generateContent and streamGenerateContent behind one offline gateway, with predictable replies or a local model through Ollama.</p>
           <p>Multicloud LLM pipelines must handle provider-specific wire quirks (EventStream on Bedrock, SSE on Azure, publisher paths on Vertex) while staying testable in air-gapped CI. Grok 4.6 on Bedrock and Vertex illustrates real coverage asymmetry — Azure has no official Grok — that agents must navigate.</p>
         </div>
         <div class="theme-card">
           <div class="theme-icon" aria-hidden="true">⏱</div>
           <h3>Cost, chaos &amp; time-travel labs</h3>
-          <p>Control planes that compress months of spend into seconds via <code>/_loopback/costs</code>, inject native-shaped errors through chaos profiles, and advance virtual clocks so TTLs, STS token expiry, and schedules behave deterministically in CI.</p>
-          <p>A shared virtual clock substrate ties Cost Lab meters to TTL sweepers and schedule firing — fast-forward thirty days and cost accrual, expired credentials, and fired EventBridge rules land in one deterministic step. Snapshots and why-403 diagnostics round out the lab stack for reproducible agent training.</p>
+          <p>Control planes that compress months of spend into seconds via <code>/_loopback/costs</code>, inject native-shaped errors through chaos profiles, and advance virtual clocks so TTLs and schedules behave deterministically in CI.</p>
+          <p>A shared virtual clock substrate ties Cost Lab meters to TTL sweepers and schedule firing — fast-forward thirty days and cost, expired items and fired schedules land in one deterministic step. AWS snapshots and IAM explanations round out the lab stack for reproducible agent training.</p>
         </div>
         <div class="theme-card">
           <div class="theme-icon" aria-hidden="true">⊢</div>
@@ -204,7 +204,7 @@
           <div>
             <h3>One gateway, three provider shapes: unifying Bedrock, Azure OpenAI, and Vertex</h3>
             <div class="story-body">
-              <p><strong>Research direction.</strong> Production LLM pipelines often span multiple clouds — Bedrock for Claude, Azure OpenAI for GPT-4o, Vertex for Gemini or publisher models like Grok 4.6. Loopback routes Bedrock Converse/InvokeModel on <code>:4566</code>, Azure OpenAI chat completions on <code>:4577</code>, and Vertex predict/streamGenerateContent on <code>:4588</code> through one offline gateway with shared token-cost simulation tied to the Cost Lab.</p>
+              <p><strong>Research direction.</strong> Production LLM pipelines often span multiple clouds — Bedrock for Claude, Azure OpenAI for GPT-4o, Vertex for Gemini or publisher models like Grok 4.6. Loopback routes Bedrock Converse/InvokeModel on <code>:4566</code>, Azure OpenAI chat completions on <code>:4577</code>, and Vertex generateContent and streamGenerateContent on <code>:4588</code> through one offline gateway with shared token-cost simulation tied to the Cost Lab.</p>
               <p>The research direction: define a provider-agnostic orchestration layer that preserves each cloud's wire quirks — EventStream framing on Bedrock, SSE chunks on Azure, <code>publishers/xai</code> paths on Vertex — while letting agents swap backends via MCP GenAI tools without rewriting prompt assembly logic. Backends include deterministic canned responses for CI, Ollama for local realism, and pure billing simulation.</p>
               <p>Open problem: streaming error handling differs materially across providers; agents must parse partial responses, tool-call blocks, and guardrail interruptions per cloud. The gateway today unifies cost and offline operation; unifying agent-facing semantics without erasing provider fidelity is the longer-term goal.</p>
             </div>
@@ -219,9 +219,9 @@
           <div>
             <h3>Virtual clocks as the shared substrate for cost and TTL semantics</h3>
             <div class="story-body">
-              <p><strong>Working note.</strong> Cost Lab meters read the same virtual clock that drives TTL expiry, STS token rotation, SQS visibility timeouts, EventBridge schedule firing, and Azure queue visibility. Each cloud emulator exposes clock control via <code>/_loopback/clock/advance</code> and freeze endpoints on its respective port; clock state is per-cloud, not global wall time.</p>
-              <p>Design invariant: all time-dependent subsystems within a cloud consult one clock source. Fast-forwarding thirty days via a single POST produces consistent cost accrual on <code>/_loopback/costs</code>, expired temporary credentials, swept DynamoDB TTL items, and fired Scheduler tasks in one deterministic step — behavior production clouds cannot replicate on a laptop without billing surprise.</p>
-              <p>Agent and CI implications: an agent loop can provision resources, advance time, read cost projections via <code>/_loopback/costs/whatif</code>, observe token expiry failures, and export a snapshot — teaching cost-aware and time-aware policies without sleep calls. Freeze mode stabilizes assertions mid-test; advance mode stress-tests long-horizon workflows in seconds.</p>
+              <p><strong>Working note.</strong> Cost Lab meters read the same virtual clock that drives DynamoDB TTL, EventBridge Scheduler and, on Azure, queue visibility. Each cloud emulator exposes clock control via <code>/_loopback/clock/advance</code> and freeze endpoints on its respective port; clock state is per-cloud, not global wall time.</p>
+              <p>Design goal: every time-dependent subsystem within a cloud reads one clock. SQS visibility timeouts and STS session expiry don’t yet. Fast-forwarding thirty days via a single POST produces consistent cost accrual on <code>/_loopback/costs</code>, removed DynamoDB items past their TTL and fired Scheduler tasks in one deterministic step.</p>
+              <p>Agent and CI implications: an agent loop can provision resources, advance time, read cost projections via <code>/_loopback/costs/whatif</code>, check which items have expired, and export a snapshot — teaching cost-aware and time-aware policies without sleep calls. Freeze mode stabilizes assertions mid-test; advance mode stress-tests long-horizon workflows in seconds.</p>
             </div>
           </div>
         </article>
@@ -239,15 +239,15 @@
       <div class="explore-row">
         <a class="explore-card" href="../blog/">
           <h4>Blog</h4>
-          <p>Feature announcements and product storytelling — what shipped and why it matters.</p>
+          <p>What shipped, and why it matters.</p>
         </a>
         <a class="explore-card" href="../research/">
           <h4>Research notes</h4>
-          <p>Engineering deep-dives — how specific subsystems are wired under the hood.</p>
+          <p>How each part of the emulator is built.</p>
         </a>
         <a class="explore-card" href="../features/">
           <h4>Features / Coverage</h4>
-          <p>Full service matrix — 100 emulated services across AWS, Azure, and GCP.</p>
+          <p>All 100 emulated services across AWS, Azure and Google Cloud.</p>
         </a>
       </div>
     </div>
@@ -256,8 +256,8 @@
   <section class="wrap">
     <div>
       <div class="cta-band">
-        <h2>Ready to loop back?</h2>
-        <p>AWS, Azure, and GCP on your machine in seconds — no account, no auth token, no spend.</p>
+        <h2>Bring the cloud home</h2>
+        <p>AWS, Azure and Google Cloud on your own machine, with no account, no auth token and no cloud spend.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="../#start">Get started
             

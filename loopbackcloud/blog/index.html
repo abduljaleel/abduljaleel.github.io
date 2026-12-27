@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loopback Cloud Blog — features &amp; announcements</title>
-  <meta name="description" content="Product stories and feature announcements for Loopback Cloud — local AWS, Azure, and GCP; MCP agent tools; multicloud interconnect; unified console; offline GenAI gateway; cost lab; time travel; chaos; and snapshots." />
+  <title>Product updates | Loopback Cloud</title>
+  <meta name="description" content="Product updates from Loopback Cloud: local AWS, Azure and Google Cloud, MCP tools for agents, the cross-cloud interconnect, the console, the GenAI gateway and the labs." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#62c6ff" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abduljaleel.xyz/loopbackcloud/blog/" />
-  <meta property="og:title" content="Loopback Cloud Blog — features &amp; announcements" />
-  <meta property="og:description" content="Product stories for the local cloud — AWS, Azure, and GCP on your machine, agent-native MCP, interconnect, labs, and an offline GenAI gateway." />
+  <meta property="og:title" content="Product updates | Loopback Cloud" />
+  <meta property="og:description" content="What you can build, test and automate with AWS, Azure and Google Cloud running on your own machine." />
   <meta property="og:image" content="https://abduljaleel.xyz/loopbackcloud/assets/og-image.png" />
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -28,8 +28,8 @@
 
   <div class="page-hero">
     <div class="wrap">
-      <h1>Features, shipped locally.</h1>
-      <p>Product stories and announcements for Loopback Cloud — what you can build, test, and break on your machine before touching production.</p>
+      <h1>Product updates</h1>
+      <p>What you can build, test and automate on your own machine before anything reaches production.</p>
     </div>
   </div>
 
@@ -57,8 +57,8 @@
           </div>
           <h2>Agent-native: 121 MCP tools across three clouds</h2>
           <div class="post-body">
-            <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents inspect, provision, and stress real infra — <strong>78 AWS / 24 Azure / 19 GCP</strong> tools grouped by cloud and concern: inspect (list and describe resources), provision (create, update, delete), and labs (chaos, clock, cost, snapshots, interconnect, GenAI). Connect with <code>claude mcp add --transport http loopback http://localhost:4566/<span class="keep">_loopback/mcp</span></code> or any MCP client that speaks HTTP.</p>
-            <p>Each tool maps to an internal <code>/_loopback/*</code> or cloud-native API call and returns structured JSON — not CLI stdout — so agents can chain operations reliably. A typical agent workflow: create an S3 bucket, attach a chaos profile that injects <code>ThrottlingException</code>, fast-forward the virtual clock thirty days, read the Cost Lab meter, export a snapshot, and invoke Bedrock Converse through the offline GenAI gateway. No spend, no real accounts, no API keys.</p>
+            <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents inspect, provision, and stress emulated infrastructure — <strong>78 AWS / 24 Azure / 19 GCP</strong> tools grouped by cloud and concern: inspect (list and describe resources), provision (create, update, delete), and labs (chaos, clock and GenAI, plus cost and interconnect on AWS). Connect with <code>claude mcp add --transport http loopback http://localhost:4566/<span class="keep">_loopback/mcp</span></code> or any MCP client that speaks HTTP.</p>
+            <p>Each tool maps to an internal <code>/_loopback/*</code> or cloud-native API call and returns structured JSON — not CLI stdout — so agents can chain operations reliably. A typical agent workflow: create an S3 bucket, attach a chaos profile that injects <code>ThrottlingException</code>, fast-forward the virtual clock thirty days, read the Cost Lab meter, and invoke Bedrock Converse through the offline GenAI gateway. No spend, no real accounts, no API keys.</p>
             <p>The same control planes are reachable from the unified console at <code>/_loopback/console</code> and from direct curl against <code>/_loopback/*</code>. MCP is not a separate product bolted on — it is a first-class interface to the same emulator state that your SDKs and CLIs already hit.</p>
           </div>
         </article>
@@ -70,7 +70,7 @@
           </div>
           <h2>Multicloud interconnect: cross-cloud calls, gated by default</h2>
           <div class="post-body">
-            <p>Loopback Cloud models <strong>AWS Interconnect — multicloud</strong> as a hub-and-spoke topology. The AWS hub on <code>localhost:4566</code> owns the control plane; Azure (<code>:4577</code>) and GCP (<code>:4588</code>) each run an interconnect gateway. Cross-cloud traffic is denied at the proxy layer by default — a call from AWS to Azure Blob Storage or from GCP Pub/Sub back to S3 returns a native-shaped <code>403 AccessDenied</code>, exactly as if the link were not provisioned in production.</p>
+            <p>Loopback Cloud models <strong>AWS Interconnect — multicloud</strong> as a hub-and-spoke topology. The AWS hub on <code>localhost:4566</code> owns the control plane; Azure (<code>:4577</code>) and GCP (<code>:4588</code>) each run an interconnect gateway. Calls sent through the interconnect are denied by default: from AWS to Azure, or from GCP back to AWS, they return <code>403</code> until the link is authorised.</p>
             <p>To open a path, create a multicloud attachment from the hub to <code>azure</code> or <code>gcp</code> with <code>POST /_loopback/interconnects</code>. The same request that returned <code>403</code> now succeeds with <code>200</code>. Chaos profiles can sever or slow authorized links independently, so you can test retries, circuit breakers, and failover when ExpressRoute, Cloud Interconnect, or peering misconfiguration would otherwise require real network wiring.</p>
             <p>Drive interconnect setup from MCP tools, the console, or curl — the authorize gate is the same invariant everywhere. This is how multicloud integration tests should feel: explicit trust boundaries, reproducible denials, and one command to flip a link live.</p>
           </div>
@@ -84,8 +84,8 @@
           <h2>One unified console for every cloud</h2>
           <div class="post-body">
             <p>The unified console at <code>/_loopback/console</code> lets you browse resources across AWS, Azure, and GCP in a single vendor-styled UI — flip between provider themes without leaving the page. S3 buckets sit beside Blob containers beside Cloud Storage buckets; Lambda functions beside Azure Functions beside Cloud Functions. Resource counts, ARNs, endpoints, and IDs are copy-ready for scripts and agent prompts.</p>
-            <p>Every lab control plane surfaces in the same shell: watch the Cost Lab meter tick as you invoke services, toggle chaos profiles that inject latency or native-shaped errors, fast-forward or freeze the virtual clock, export and import snapshots, and inspect interconnect attachment status. When IAM denies a call, jump to the why-403 explainer, which shows the statements that decided it.</p>
-            <p>The console is read-oriented for safety in shared demos, but it reflects live emulator state — the same state your SDKs, MCP tools, and <code>/_loopback/*</code> APIs mutate. One UI, three clouds, no sign-in to three separate vendor portals.</p>
+            <p>The main labs are in the same place: read the Cost Lab meter, add chaos rules that inject latency or native-shaped errors, fast-forward or freeze the virtual clock, switch the GenAI backend and manage interconnect links. Snapshots and IAM explanations are available through <code>/_loopback/*</code>.</p>
+            <p>Resource views are read-only, and they reflect live emulator state — the same state your SDKs, MCP tools, and <code>/_loopback/*</code> APIs mutate. One UI, three clouds, no sign-in to three separate vendor portals.</p>
           </div>
         </article>
 
@@ -96,8 +96,8 @@
           </div>
           <h2>Offline GenAI gateway: Bedrock, Azure OpenAI, and Vertex</h2>
           <div class="post-body">
-            <p>Production LLM pipelines often span multiple clouds. Loopback routes Bedrock Converse, ConverseStream, InvokeModel, and InvokeModelWithResponseStream on <code>localhost:4566</code>; Azure OpenAI chat completions (including streaming SSE) on <code>:4577</code>; and Vertex AI predict and streamGenerateContent on <code>:4588</code> — all through one offline gateway with shared token-cost simulation wired to the Cost Lab.</p>
-            <p>Backends are configurable: deterministic canned responses for CI, Ollama-backed models for local realism, or pure token-cost simulation when you only need billing math. Grok 4.6 is available on Bedrock (<code>xai.grok-4.6</code>) and Vertex (<code>grok-4.6</code> / <code>publishers/xai</code>); Azure has no official Grok deployment, which mirrors real-world provider coverage gaps agents must handle.</p>
+            <p>Production LLM pipelines often span multiple clouds. Loopback routes Bedrock Converse, ConverseStream, InvokeModel, and InvokeModelWithResponseStream on <code>localhost:4566</code>; Azure OpenAI chat completions (including streaming SSE) on <code>:4577</code>; and Vertex AI generateContent and streamGenerateContent on <code>:4588</code>. Each cloud embeds the same offline gateway and keeps token and cost totals; Bedrock totals also feed the Cost Lab.</p>
+            <p>Backends are configurable: predictable replies for CI, one fixed reply you choose, or a local model through Ollama. Grok 4.6 is available on Bedrock (<code>xai.grok-4.6</code>) and Vertex (<code>grok-4.6</code> / <code>publishers/xai</code>); Azure has no official Grok deployment, which mirrors real-world provider coverage gaps agents must handle.</p>
             <p>Agents invoke the gateway through MCP GenAI tools or direct HTTP — no API keys, no egress, no rate limits from a vendor account. Test RAG pipelines, tool-calling loops, streaming EventStream parsing, and cost projections entirely on localhost before touching production inference endpoints.</p>
           </div>
         </article>
@@ -109,9 +109,9 @@
           </div>
           <h2>Labs that stress-test your assumptions</h2>
           <div class="post-body">
-            <p>Four built-in control planes turn the emulator into a test harness — each inert until you switch it on via MCP, the console, or <code>/_loopback/*</code>. <strong>Cost Lab</strong> hooks into service-level operation counters (S3 PUT/GET, Lambda invocations, DynamoDB RCUs) and applies published pricing tables per cloud; because the meter reads the same virtual clock as TTL logic, a month of accrual compresses into seconds.</p>
-            <p><strong>Time travel</strong> maintains an independent virtual clock per cloud. Fast-forward advances STS token expiry, DynamoDB TTL sweeps, SQS visibility timeouts, EventBridge schedules, and Certificate Manager renewals; freeze pauses all time-dependent logic for deterministic tests. <strong>Chaos</strong> injects latency and native-shaped errors into any service — and can sever or slow cross-cloud interconnect links — so retries, backoff, and circuit breakers are finally testable without a staging account.</p>
-            <p><strong>Snapshots</strong> export the entire emulator state to one file and restore it anywhere — git for cloud state across all three providers. <strong>Why-403</strong> names the IAM statement that blocked a call, or says that nothing allowed it. Together, these labs answer questions production sandboxes rarely can: what will this cost, what happens when the link drops, and why did IAM say no?</p>
+            <p>Built-in labs turn the emulator into a test harness, and each stays off until you use it. The <strong>Cost Lab</strong> prices S3 storage, running EC2 instances, and Bedrock and AgentCore usage on AWS. The meter reads the virtual clock, so a month of spend shows in seconds.</p>
+            <p><strong>Time travel</strong> maintains an independent virtual clock per cloud. Moving it forward removes DynamoDB items past their TTL, fires EventBridge Scheduler jobs and brings back hidden Azure queue messages; freezing it makes tests repeatable. Some services, such as SQS, still follow real time. <strong>Chaos</strong> injects latency and native-shaped errors into any service — and can sever or slow cross-cloud interconnect links — so retries, backoff, and circuit breakers are finally testable without a staging account.</p>
+            <p><strong>Snapshots</strong> save your local AWS state to one file and restore it later or on another machine. <strong>IAM explanations</strong> name the IAM statement that blocked a call, or says that nothing allowed it. Together, these labs answer questions production sandboxes rarely can: what will this cost, what happens when the link drops, and which IAM statement refused the call?</p>
           </div>
         </article>
 
@@ -123,7 +123,7 @@
     <div>
       <div class="cta-band">
         <h2>See the full coverage</h2>
-        <p>100 emulated services across AWS, Azure, and GCP — plus every lab, in one place.</p>
+        <p>100 emulated services across AWS, Azure and Google Cloud, and every lab, in one place.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="../features/">Features
             

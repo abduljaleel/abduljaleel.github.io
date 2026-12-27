@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loopback Cloud Research — engineering notes</title>
-  <meta name="description" content="Engineering design notes for Loopback Cloud — in-process vs Docker-backed engines, MCP tool surface, interconnect authorize gate, IAM why-403, clock/TTL semantics, cost meter wiring, and agent-native sandbox philosophy." />
+  <title>Engineering notes | Loopback Cloud</title>
+  <meta name="description" content="How Loopback Cloud is built: in-process and Docker-backed engines, the MCP tool surface, the interconnect gate, IAM explanations, the virtual clock and the cost meter." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#62c6ff" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abduljaleel.xyz/loopbackcloud/research/" />
-  <meta property="og:title" content="Loopback Cloud Research — engineering notes" />
-  <meta property="og:description" content="How Loopback Cloud works under the hood — engine architecture, MCP design, interconnect gating, IAM diagnostics, virtual clocks, and cost metering." />
+  <meta property="og:title" content="Engineering notes | Loopback Cloud" />
+  <meta property="og:description" content="How Loopback Cloud is built: engines, MCP tools, the interconnect gate, IAM explanations, the virtual clock and the cost meter." />
   <meta property="og:image" content="https://abduljaleel.xyz/loopbackcloud/assets/og-image.png" />
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -28,8 +28,8 @@
 
   <div class="page-hero">
     <div class="wrap">
-      <h1>How it actually works.</h1>
-      <p>Engineering design notes on the architecture behind Loopback Cloud — the trade-offs, invariants, and control planes that make a local multicloud sandbox behave like production.</p>
+      <h1>How Loopback Cloud works</h1>
+      <p>Engineering notes on the architecture, the trade-offs and the controls behind a local AWS, Azure and Google Cloud.</p>
     </div>
   </div>
 
@@ -41,7 +41,7 @@
           <div class="note-id">NOTE-001</div>
           <h2>In-process vs Docker-backed engines</h2>
           <div class="note-body">
-            <p>Most of Loopback's 100 emulated services run as fast in-process handlers inside the emulator process. Shared in-memory state keeps latency low — list-table calls complete in microseconds — and makes snapshots trivial: export serializes the same stores the handlers read and write. This is the default path for S3, DynamoDB, SQS, IAM, Blob Storage, Pub/Sub, and dozens of other wire-compatible APIs.</p>
+            <p>Most of Loopback's 100 emulated services run as fast in-process handlers inside the emulator process. Shared in-memory state keeps latency low and makes snapshots simple on AWS: export serializes the same stores the handlers read and write. This is the default path for S3, DynamoDB, SQS, IAM, Blob Storage, Pub/Sub, and dozens of other wire-compatible APIs.</p>
             <p>Services marked with a dot on the Features page escalate to Docker-backed engines when fidelity demands real processes: Lambda runs in containerized runtimes, RDS spins up actual Postgres, OpenSearch launches real nodes, EKS talks to a local cluster API, Cosmos DB and Azure SQL use real database containers. The router selects the backend per service at request time; SDKs, CLIs, and IaC see identical API shapes and error codes either way.</p>
             <p>The engineering trade-off is explicit: in-process for speed and determinism in CI, Docker when behavioral semantics depend on a real runtime or database engine. Compatibility tests exercise both paths against production SDKs so regressions surface before users hit them.</p>
           </div>
@@ -55,8 +55,8 @@
           <div class="note-id">NOTE-002</div>
           <h2>MCP tool surface design</h2>
           <div class="note-body">
-            <p>The built-in MCP server at <code>/_loopback/mcp</code> exposes <strong>121 tools</strong> — 78 AWS, 24 Azure, 19 GCP — grouped by cloud and concern rather than by raw API surface area. Inspect tools list and describe resources with stable, typed arguments. Provision tools create, update, and delete with idempotent-friendly names. Lab tools drive chaos profiles, virtual clock advance/freeze, Cost Lab reads, snapshot export/import, interconnect authorize, and offline GenAI invocation.</p>
-            <p>Each tool maps to an internal <code>/_loopback/*</code> endpoint or a cloud-native API call the emulator already implements. Responses are structured JSON (resource IDs, ARNs, error codes, meter readings) — never shell stdout — so agents chain operations without regex parsing. A representative sequence: <code>create_bucket</code> → <code>set_chaos</code> on DynamoDB → <code>advance_clock</code> by 30 days → <code>get_costs</code> → <code>export_snapshot</code>.</p>
+            <p>The built-in MCP server at <code>/_loopback/mcp</code> exposes <strong>121 tools</strong> — 78 AWS, 24 Azure, 19 GCP — grouped by cloud and concern rather than by raw API surface area. Inspect tools list and describe resources with stable, typed arguments. Provision tools create, update, and delete with idempotent-friendly names. Lab tools drive chaos rules, the virtual clock and offline GenAI calls in every cloud, plus Cost Lab reads and interconnect links on AWS. Snapshots are available through <code>/_loopback/state</code> only.</p>
+            <p>Each tool maps to an internal <code>/_loopback/*</code> endpoint or a cloud-native API call the emulator already implements. Responses are structured JSON (resource IDs, ARNs, error codes, meter readings) — never shell stdout — so agents chain operations without regex parsing. A representative sequence: <code>create_bucket</code> → <code>inject_chaos</code> on DynamoDB → <code>advance_clock</code> by 30 days → <code>cost_meter</code>.</p>
             <p>Design invariant: MCP, the unified console, and direct curl hit the same state. Tool schemas are curated to reduce hallucinated resource names and impossible argument combinations — an intentional trade-off against giving agents unrestricted raw SDK access. See the Science hub for open questions on where that boundary should sit long term.</p>
           </div>
           <div class="note-topics">
@@ -69,9 +69,9 @@
           <div class="note-id">NOTE-003</div>
           <h2>Interconnect authorize gate</h2>
           <div class="note-body">
-            <p>Cross-cloud traffic is denied at the proxy layer by default. When an AWS Lambda function tries to reach Azure Blob Storage, or a GCP Cloud Function publishes to an AWS SQS queue, the interconnect gateway intercepts the request before it leaves the source cloud's emulator process. Without an active attachment, the caller receives a native-shaped <code>403 AccessDenied</code> — same shape SDKs expect from a missing VPC endpoint or denied resource policy.</p>
+            <p>Each emulator has an interconnect gateway that forwards calls to a peer cloud. The gateway asks the AWS hub whether the link is authorised before it forwards anything. Without an active attachment, the caller receives <code>403</code>. Only calls sent through the gateway are checked: a container that addresses another emulator directly is not.</p>
             <p>An attachment record links the AWS hub to a peer cloud (<code>azure</code> or <code>gcp</code>). Create it with <code>POST /_loopback/interconnects</code> and cross-boundary calls succeed at once. Delete it, or cut it with a chaos rule, and the link goes back to denied — useful for testing rollout and rollback.</p>
-            <p>Chaos profiles apply independently to authorized links: inject latency, drop packets, or sever the link entirely while in-process services on each cloud keep running. This minimal model reproduces partition and failover behavior teams see with ExpressRoute outages or misconfigured peering, without simulating full BGP stacks or requiring real cloud accounts.</p>
+            <p>Chaos rules apply to authorised links too: cut the link, or slow down calls from Azure and GCP into AWS, while in-process services on each cloud keep running. This minimal model reproduces partition and failover behavior teams see with ExpressRoute outages or misconfigured peering, without simulating full BGP stacks or requiring real cloud accounts.</p>
           </div>
           <div class="note-topics">
             <span class="note-topic">Networking</span>
@@ -81,11 +81,11 @@
 
         <article class="note-card">
           <div class="note-id">NOTE-004</div>
-          <h2>IAM why-403 diagnostics</h2>
+          <h2>IAM explanations</h2>
           <div class="note-body">
             <p>Production IAM denials are painful: the API returns <code>AccessDenied</code> with little context, and engineers grep CloudTrail, simulate policies in the console, or binary-search statement blocks. Loopback's <code>/_loopback/iam/explain</code> endpoint takes an action, a resource, and either policy documents or an access key, runs them through the emulator's own policy evaluator, and returns the decision as structured JSON.</p>
             <p>The response lists the statements that matched and says whether the block came from an explicit <code>Effect: Deny</code> or a missing <code>Allow</code>. Statements with conditions are flagged rather than fully explained. Because policies live in-memory alongside the resources they protect, replay is deterministic and instant — no CloudTrail lag, no simulate API quota.</p>
-            <p>Why-403 integrates with snapshots: capture state before a policy change, mutate IAM, observe a denial, diagnose it, then restore the snapshot and verify the fix. MCP exposes this as a lab tool so agents can learn from denials instead of retrying blindly. Azure and GCP have parallel permission models on their endpoints; AWS why-403 is the most mature diagnostic path today.</p>
+            <p>Explanations work well with snapshots: capture state before a policy change, mutate IAM, observe a denial, diagnose it, then restore the snapshot and verify the fix. The endpoint covers AWS IAM policies; Azure and GCP have no equivalent yet.</p>
           </div>
           <div class="note-topics">
             <span class="note-topic">IAM</span>
@@ -97,9 +97,9 @@
           <div class="note-id">NOTE-005</div>
           <h2>Clock and TTL semantics</h2>
           <div class="note-body">
-            <p>Each cloud emulator maintains a virtual clock independent of wall time, exposed via <code>/_loopback/clock/advance</code>, <code>/_loopback/clock/freeze</code>, and read endpoints on all three ports. Fast-forward advances expiry for STS session tokens, DynamoDB TTL attribute sweeps, SQS visibility timeouts, EventBridge rules, Scheduler tasks, and ACM certificate renewal windows. On Azure, hidden queue messages become visible again after the advanced interval; on GCP, Cloud Scheduler fires pending jobs against the new instant.</p>
-            <p>Freeze pauses all time-dependent logic — TTL sweepers, token rotation, schedule evaluation — so assertions run against a stable instant. Background sweepers compare resource timestamps against the virtual clock on each tick rather than sleeping on wall clocks, which means CI pipelines never need <code>sleep 86400</code> to test token expiry.</p>
-            <p>Design invariant documented in Science working notes: Cost Lab meters, TTL logic, and schedule firing all consult the same clock source. Advancing thirty days in one POST produces consistent cost accrual, expired credentials, and fired schedules in a single deterministic step — a property production clouds cannot offer on a laptop.</p>
+            <p>Each cloud emulator maintains a virtual clock independent of wall time, exposed via <code>/_loopback/clock/advance</code>, <code>/_loopback/clock/freeze</code>, and read endpoints on all three ports. On AWS it drives DynamoDB TTL, EventBridge Scheduler and the Cost Lab. On Azure, hidden queue messages become visible again after the advanced interval; on GCP it sets Datastore read and commit times. Other timers, such as SQS visibility timeouts and STS session expiry, still follow real time.</p>
+            <p>Freezing the clock holds those services at one instant, so assertions are stable. The scheduler compares due times with the virtual clock on each tick, so a pipeline never needs <code>sleep 86400</code> to test a daily job.</p>
+            <p>The Cost Lab, TTL logic and schedule firing all read the same clock. Advancing thirty days in one request moves all three together.</p>
           </div>
           <div class="note-topics">
             <span class="note-topic">Time travel</span>
@@ -109,10 +109,10 @@
 
         <article class="note-card">
           <div class="note-id">NOTE-006</div>
-          <h2>Cost meter wiring &amp; agent-native sandbox philosophy</h2>
+          <h2>The cost meter and designing for agents</h2>
           <div class="note-body">
-            <p>The Cost Lab hooks into service-level operation counters maintained by each emulated service — S3 PUT/GET/LIST, Lambda invocations, DynamoDB read/write capacity units, Bedrock token usage through the offline GenAI gateway, and Azure/GCP analogs. Counters multiply against published pricing tables per cloud; <code>/_loopback/costs</code> returns run rate, month-to-date totals, and per-service breakdowns, while <code>/_loopback/costs/whatif</code> projects scaled spend over future months.</p>
-            <p>Because the meter reads the same virtual clock as TTL and schedule logic, advancing time via <code>/_loopback/clock/advance</code> accrues cost in lockstep with expiry events. Freeze the clock at month-end and the meter shows a full month of spend without waiting on wall time — essential for agent loops that need to learn cost consequences of provisioning decisions.</p>
+            <p>The Cost Lab reads the state of the AWS emulator: S3 storage, running EC2 instances, Bedrock tokens and AgentCore sessions. Usage is multiplied by bundled AWS prices for <code>us-east-1</code>; request counts such as S3 PUTs and Lambda invocations are not priced yet. <code>/_loopback/costs</code> returns run rate, month-to-date totals, and per-service breakdowns, while <code>/_loopback/costs/whatif</code> projects scaled spend over future months.</p>
+            <p>Because the meter reads the same virtual clock as TTL and schedule logic, advancing time via <code>/_loopback/clock/advance</code> moves the month-to-date total with it. Freeze the clock at month-end and the meter shows a full month of spend without waiting on wall time — essential for agent loops that need to learn cost consequences of provisioning decisions.</p>
             <p>The broader design goal: agents (and the humans supervising them) should provision, break, and learn against real API shapes without touching a real cloud account. Every control plane — MCP tools, the unified console, direct <code>/_loopback/*</code> curl, and native SDKs — is a first-class interface to the same emulator state, not an afterthought layered on a CLI wrapper. SigV4, interconnect 403 gates, snapshots, and offline GenAI exist so agent workflows encounter production-shaped constraints locally before they touch a real account.</p>
           </div>
           <div class="note-topics">
@@ -128,8 +128,8 @@
   <section class="wrap">
     <div>
       <div class="cta-band">
-        <h2>Ready to loop back?</h2>
-        <p>AWS, Azure, and GCP on your machine in seconds — no account, no auth token, no spend.</p>
+        <h2>Bring the cloud home</h2>
+        <p>AWS, Azure and Google Cloud on your own machine, with no account, no auth token and no cloud spend.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="../#start">Get started
             

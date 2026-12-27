@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loopback Cloud — the local cloud for AI agents</title>
-  <meta name="description" content="Loopback Cloud is the local cloud for AI agents — run AWS, Azure, and GCP on your machine so agents provision, inspect, and stress emulated resources over MCP with no spend and no real accounts. Same SDKs, CLIs, and IaC, one unified console, a gated multicloud interconnect, and an offline GenAI gateway behind Bedrock, Azure OpenAI, and Vertex AI. No account, no auth token. Build it from source with Docker Compose." />
+  <title>Loopback Cloud: the local cloud for AI agents</title>
+  <meta name="description" content="Run AWS, Azure and Google Cloud on your own machine. 100 emulated services, 121 MCP tools for AI agents and one console, with no account, no auth token and no cloud spend. Open source, built with Docker Compose." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#62c6ff" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
@@ -17,7 +17,7 @@
     "name": "Loopback Cloud",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Docker",
-    "description": "The local cloud for AI agents — a free emulator for AWS, Azure, and GCP that lets agents provision, inspect, and stress emulated cloud resources over MCP with no spend and no real accounts. Includes a unified console, multicloud interconnect, chaos engineering, a time-travel clock, a cost lab, state snapshots, and an offline GenAI gateway.",
+    "description": "The local cloud for AI agents: an emulator for AWS, Azure and Google Cloud that runs on your own machine. Includes MCP tools, one console, a gated cross-cloud interconnect, chaos testing, a movable clock, a cost meter, state snapshots and an offline GenAI gateway.",
     "url": "https://abduljaleel.xyz/loopbackcloud/",
     "isBasedOn": { "@type": "SoftwareSourceCode", "name": "Floci", "codeRepository": "https://github.com/floci-io/floci", "author": { "@type": "Person", "name": "Hector Ventura" } },
     "license": "https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE",
@@ -27,15 +27,15 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abduljaleel.xyz/loopbackcloud/" />
-  <meta property="og:title" content="Loopback Cloud — the local cloud for AI agents" />
-  <meta property="og:description" content="The local cloud for AI agents. AWS, Azure, and GCP emulated locally so agents provision and stress emulated resources over MCP with no spend and no real accounts — behind one console, with a multicloud interconnect and an offline GenAI gateway. No account. Build it from source with Docker Compose." />
+  <meta property="og:title" content="Loopback Cloud: the local cloud for AI agents" />
+  <meta property="og:description" content="100 emulated services across AWS, Azure and Google Cloud, 121 MCP tools for AI agents and one console. No account, no auth token, no cloud spend." />
   <meta property="og:image" content="https://abduljaleel.xyz/loopbackcloud/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Three clouds, AWS, Azure and GCP, tethered to a laptop on a desk" />
+  <meta property="og:image:alt" content="Loopback Cloud: AWS, Azure and GCP connected to a laptop" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Loopback Cloud — the local cloud for AI agents" />
-  <meta name="twitter:description" content="AWS, Azure, and GCP emulated locally so agents provision and stress emulated resources over MCP with no spend and no real accounts. No account. Build it from source with Docker Compose." />
+  <meta name="twitter:title" content="Loopback Cloud: the local cloud for AI agents" />
+  <meta name="twitter:description" content="100 emulated services across AWS, Azure and Google Cloud, 121 MCP tools for AI agents and one console. No account, no auth token, no cloud spend." />
   <meta name="twitter:image" content="https://abduljaleel.xyz/loopbackcloud/assets/og-image.png" />
 
   <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,44 +51,62 @@
 </header>
 <main id="main">
   <div class="wrap pitch">
-    <h1>Three clouds, tied to your desk</h1>
-    <p>Loopback Cloud runs AWS, Azure and Google Cloud on your own computer. You and your AI agents can build, break and rebuild for free. No account, no card, no internet.</p>
+    <h1>The local cloud for AI agents</h1>
+    <div><p>Run AWS, Azure and Google Cloud on your own machine. Your agents and your team can provision, test and tear down emulated infrastructure with no account, no auth token and no cloud spend.</p>
+    <div class="acts"><a class="btn" href="#start">Get started</a><a class="btn btn-ghost" href="https://github.com/abduljaleel/loopbackcloud">View on GitHub</a></div></div>
   </div>
   <div class="scene" id="scene"><noscript><p class="wrap">This picture needs JavaScript. Everything it shows is described below.</p></noscript></div>
 </div>
 <div class="panel wrap">
   <div class="keys">
-    <button type="button" id="k-chaos" aria-pressed="false">Break DynamoDB</button>
+    <button type="button" id="k-chaos" aria-pressed="false">Throttle DynamoDB</button>
     <button type="button" id="k-azure" aria-pressed="false">Link AWS to Azure</button>
     <button type="button" id="k-gcp" aria-pressed="false">Link AWS to GCP</button>
-    <label for="k-day"><span>Skip ahead</span><output id="day-v" for="k-day">Today</output><input type="range" id="k-day" min="0" max="30" value="0"></label>
+    <label for="k-day"><span>Advance the clock</span><output id="day-v" for="k-day">Today</output><input type="range" id="k-day" min="0" max="30" value="0"></label>
   </div>
   <div class="say" aria-live="polite"><p id="say-t"></p><pre id="say-c" tabindex="0"></pre></div>
 </div>
 
-<section class="wrap" id="labs">
-  <h2>Do the things you’d never dare in production</h2>
-  <p class="lead">Every cloud comes with a set of controls real ones don’t have. They stay off until you use them, from the console, a command or an agent.</p>
-  <div class="rows">
-    <div><h3>Cause trouble</h3><p>Slow a service down or make it fail with the errors the real one sends, then see whether your retries work.</p><code>POST /_loopback/chaos</code></div>
-    <div><h3>Skip a month</h3><p>Move the clock forward. Tokens expire, old rows disappear and scheduled jobs fire. Or stop time for a test that never flickers.</p><code>POST /_loopback/clock/advance</code></div>
-    <div><h3>Watch the bill</h3><p>A running estimate of what this would have cost for real, and what it would cost at ten times the size.</p><code>GET /_loopback/costs</code></div>
-    <div><h3>Undo everything</h3><p>Save the state of your clouds to a file. Let an agent wreck the place, then put it back.</p><code>GET /_loopback/state/export</code></div>
-    <div><h3>Ask why it said no</h3><p>When AWS permissions refuse a call, see which rule blocked it, or that nothing allowed it.</p><code>POST /_loopback/iam/explain</code></div>
-    <div><h3>Call AI models offline</h3><p>Bedrock, Azure OpenAI and Vertex AI requests get steady canned answers for tests, or real ones from a model on your machine through Ollama.</p><code>POST /model/…/converse</code></div>
+<section class="wrap nums" aria-label="In numbers"><dl><div><dt>100</dt><dd>cloud services</dd></div><div><dt>121</dt><dd>MCP tools for agents</dd></div><div><dt>3</dt><dd>clouds, one console</dd></div><div><dt>0</dt><dd>accounts or tokens</dd></div></dl></section>
+
+<section class="wrap" id="why">
+  <h2>Develop against the cloud, without the cloud</h2>
+  <p class="lead">Keep your code, your SDKs and your infrastructure files. Change only the address they point to.</p>
+  <div class="why">
+    <div><h3>Works with your tools</h3><p>AWS, Azure and Google Cloud SDKs and command-line tools, plus Terraform, CDK and OpenTofu. AWS answers on port 4566, so many existing local projects need little change.</p></div>
+    <div><h3>A fresh cloud for every build</h3><p>Each cloud is one process, and most services run inside it. Start a clean copy for every CI job, demo or agent session, then throw it away.</p></div>
+    <div><h3>Private and offline</h3><p>Once built, it works without internet, apart from downloading a Docker engine the first time you use one. By default, only your machine can reach it.</p></div>
   </div>
 </section>
 
 <section class="wrap agents" id="agents"><div class="two">
-  <div><h2>Hand it to an agent</h2><p class="lead">Loopback Cloud speaks MCP, so Claude and other agents can use it directly: create a bucket, break a queue, read the bill. The worst they can do is make you restart it.</p>
-  <div class="dark" style="margin-top:28px"><pre tabindex="0">claude mcp add --transport http loopback \
-  http://localhost:4566/_loopback/mcp</pre></div></div>
+  <div><h2>Built for agents</h2><p class="lead">A built-in MCP server lets Claude and other agents create resources, inject faults, move the clock and read the cost meter. They learn on real API shapes, and a mistake costs you a restart, not an incident.</p>
+  <p class="more"><a class="btn" href="#start">Connect your agent</a></p></div>
   <div class="tools" role="img" aria-label="121 tools for agents: 78 for AWS, 24 for Azure and 19 for GCP"><h3>121 tools</h3><div style="--w:100%"><b>78</b>AWS</div><div style="--w:46%"><b>24</b>Azure</div><div style="--w:42%"><b>19</b>GCP</div></div>
 </div></section>
 
+<section class="wrap" id="labs">
+  <h2>Test what production won’t let you</h2>
+  <p class="lead">Built-in labs for failure, time, cost and state. Each one is a single request, and stays off until you use it.</p>
+  <div class="rows">
+    <div><h3>Chaos engineering</h3><p>Add latency to a service or make it fail with the provider’s own errors, and prove that your retries hold up.</p><code>POST /_loopback/chaos</code></div>
+    <div><h3>Time travel</h3><p>Move the clock forward a month. Expired DynamoDB items disappear and due schedules fire. Freeze time for repeatable tests.</p><code>POST /_loopback/clock/advance</code></div>
+    <div><h3>Cost Lab</h3><p>See a running AWS cost estimate for S3 storage, EC2 instances and Bedrock usage, then project it at ten times the scale.</p><code>GET /_loopback/costs</code></div>
+    <div><h3>State snapshots</h3><p>Save your local AWS state to one file. Run a destructive test, restore the file and carry on, or share it to reproduce a bug.</p><code>GET /_loopback/state/export</code></div>
+    <div><h3>IAM explanations</h3><p>When an AWS policy denies a call, see the exact statement behind the decision, or that nothing allowed it.</p><code>POST /_loopback/iam/explain</code></div>
+    <div><h3>Offline GenAI gateway</h3><p>Bedrock, Azure OpenAI and Vertex AI calls return predictable replies for tests, or real ones from a local model through Ollama.</p><code>POST /_loopback/genai</code></div>
+  </div>
+  <p class="svc-note">Chaos, the clock and the GenAI gateway run in all three clouds, and agents can drive them too. The Cost Lab, snapshots and IAM explanations cover AWS.</p>
+</section>
+
+<section class="wrap across" id="interconnect"><div class="two">
+  <div><h2>Build across clouds, on one machine</h2><p class="lead">A gated interconnect sits between AWS, Azure and Google Cloud. Test cross-cloud access, failover and recovery without peering, private circuits or three sets of accounts.</p></div>
+  <ol class="gates"><li><b class="no">403</b><span>Calls through the interconnect are refused until you authorise the link.</span></li><li><b>200</b><span>One request attaches the clouds, and the same call succeeds.</span></li><li><b class="no">403</b><span>A chaos rule cuts the link, so you can rehearse an outage.</span></li></ol>
+</div></section>
+
 <section class="wrap" id="services">
-  <h2>100 services, one address</h2>
-  <p class="lead">Point the SDKs, command-line tools and Terraform you already use at <code>localhost</code>. A coral dot means a real engine runs in Docker. The rest run inside one fast process per cloud.</p>
+  <h2>100 services across AWS, Azure and GCP</h2>
+  <p class="lead">Real engines run in Docker where accuracy matters, such as Lambda, RDS and Cosmos DB. They’re marked with a coral dot. Everything else runs inside one fast process per cloud.</p>
   <div class="tabs" data-tabs="svc"><button type="button" aria-pressed="true">AWS 65</button><button type="button" aria-pressed="false">Azure 20</button><button type="button" aria-pressed="false">GCP 15</button></div>
   <div class="svc"><div class="chips">
           <span class="chip">S3</span><span class="chip">DynamoDB · SearchVectors</span><span class="chip"><span class="dk"></span>Lambda</span><span class="chip">SQS</span><span class="chip">SNS</span><span class="chip">EventBridge</span><span class="chip">EventBridge Pipes</span><span class="chip">Scheduler</span><span class="chip">Step Functions</span><span class="chip">IAM</span><span class="chip">KMS</span><span class="chip">Secrets Manager</span><span class="chip">Cognito</span><span class="chip">API Gateway</span><span class="chip">API Gateway v2</span><span class="chip">CloudFormation</span><span class="chip">CloudWatch Logs</span><span class="chip">CloudWatch Metrics</span><span class="chip">SSM</span><span class="chip">Kinesis</span><span class="chip">Data Firehose</span><span class="chip">Glue</span><span class="chip">Athena</span><span class="chip"><span class="dk"></span>OpenSearch</span><span class="chip"><span class="dk"></span>RDS</span><span class="chip"><span class="dk"></span>ElastiCache</span><span class="chip"><span class="dk"></span>Neptune</span><span class="chip"><span class="dk"></span>MSK</span><span class="chip"><span class="dk"></span>ECS</span><span class="chip"><span class="dk"></span>EC2</span><span class="chip"><span class="dk"></span>EKS</span><span class="chip">ECR</span><span class="chip"><span class="dk"></span>CodeBuild</span><span class="chip">CodeDeploy</span><span class="chip">Auto Scaling</span><span class="chip">ELB v2</span><span class="chip">ACM</span><span class="chip">Route 53</span><span class="chip">CloudFront</span><span class="chip">SES</span><span class="chip">Transfer Family</span><span class="chip">AppConfig</span><span class="chip">AppConfig Data</span><span class="chip">Backup</span><span class="chip">Config</span><span class="chip">Bedrock</span><span class="chip">Bedrock Runtime</span><span class="chip">Bedrock Mantle</span><span class="chip">Bedrock AgentCore</span><span class="chip">Bedrock AgentCore Control</span><span class="chip">Comprehend</span><span class="chip">Translate</span><span class="chip">Rekognition</span><span class="chip">Polly</span><span class="chip">Textract</span><span class="chip">Transcribe</span><span class="chip">Cost Explorer</span><span class="chip">Cost &amp; Usage Reports</span><span class="chip">Pricing</span><span class="chip">BCM Data Exports</span><span class="chip">Resource Groups Tagging</span><span class="chip">Resilience Hub</span><span class="chip">Organizations</span><span class="chip">Agent Registry</span><span class="chip">Agent Registry Control</span>
@@ -103,15 +121,15 @@
 </section>
 
 <section class="wrap console" id="console">
-  <h2>One console for all three</h2>
-  <p class="lead">Look through buckets, queues and functions side by side, without three sign-ins.</p>
+  <h2>One console, three clouds</h2>
+  <p class="lead">Browse buckets, queues and functions across all three providers, with no vendor sign-in. Chaos, the clock, costs and cross-cloud links are controlled from the same place.</p>
   <div class="tabs" data-tabs="shot"><button type="button" aria-pressed="true">AWS</button><button type="button" aria-pressed="false">Azure</button><button type="button" aria-pressed="false">GCP</button></div>
   <div class="shots"><div class="shot"><img src="assets/console/aws-home.png" width="1440" height="900" alt="The AWS view of the Loopback Cloud console" loading="lazy"></div><div class="shot" hidden><img src="assets/console/azure-home.png" width="1440" height="900" alt="The Azure view of the Loopback Cloud console" loading="lazy"></div><div class="shot" hidden><img src="assets/console/gcp-home.png" width="1440" height="900" alt="The Google Cloud view of the Loopback Cloud console" loading="lazy"></div></div>
 </section>
 
 <section class="wrap start" id="start"><div class="two">
-  <div><h2>Bring them down to earth</h2>
-  <ol class="steps"><li><b>Start all three</b>You need Git and Docker. The first build takes a while; later starts are quick.</li><li><b>Point your tools at them</b>Any made-up credentials will do.</li><li><b>Open the console</b><span>Go to <code>localhost:4566/_loopback/console</code></span></li></ol></div>
+  <div><h2>From zero to three clouds, and your agent</h2>
+  <ol class="steps"><li><b>Start all three</b>You need Git and Docker. The first build takes a while; later starts are quick.</li><li><b>Point your tools at them</b>Any made-up credentials will do.</li><li><b>Open the console</b><span>Go to <code>localhost:4566/_loopback/console</code></span></li><li><b>Connect your agent</b>One command adds all the AWS tools to Claude. Azure and GCP have their own address.</li></ol></div>
   <div class="dark"><button type="button" id="copy">Copy</button><pre id="cmd" tabindex="0">git clone https://github.com/abduljaleel/loopbackcloud
 cd loopbackcloud
 docker compose -f docker-compose.multicloud.yml up --build
@@ -119,20 +137,20 @@ docker compose -f docker-compose.multicloud.yml up --build
 # then, in another terminal
 export AWS_ENDPOINT_URL=http://localhost:4566
 export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
-aws s3 mb s3://demo</pre></div>
-</div></section>
+aws s3 mb s3://demo
 
-<section class="wrap" id="compare">
-  <h2>Coming from LocalStack?</h2>
-  <p class="lead">Its community edition has needed a sign-in token since March 2026. Loopback Cloud uses the same port, so most projects only need a restart.</p>
-  <table><thead><tr><th scope="col">What you get</th><th scope="col">Loopback Cloud</th><th scope="col">LocalStack Community</th></tr></thead><tbody>
-  <tr><td>Works without a token</td><td>Yes</td><td>No</td></tr><tr><td>Azure and GCP too</td><td>Yes</td><td>No</td></tr><tr><td>Chaos, clock, cost and snapshots</td><td>Yes</td><td>No</td></tr><tr><td>Built-in tools for agents</td><td>Yes</td><td>No</td></tr></tbody></table>
-</section>
+# connect your agent
+claude mcp add --transport http loopback \
+  http://localhost:4566/_loopback/mcp</pre></div>
+</div></section>
 
 <section class="wrap host" id="self-host"><div class="two">
-  <div><h2>Share one sky with your team</h2><p class="lead">Run it on a server of your own for demos, tests and new starters.</p></div>
-  <ul><li>HTTPS certificates are set up for you by Let’s Encrypt</li><li>The console sits behind a password</li><li>Each cloud can have its own web address</li><li>One Docker Compose file starts the lot. <a href="https://github.com/abduljaleel/loopbackcloud#readme">Read the setup guide</a></li></ul>
+  <div><h2>Run Loopback Cloud for your whole team</h2><p class="lead">Host it on your own server for shared demos, test environments and onboarding.</p>
+  <p class="more"><a class="btn" href="https://github.com/abduljaleel/loopbackcloud/blob/main/docs/getting-started/self-hosting.md">Read the setup guide</a></p></div>
+  <ul><li><b>Automatic HTTPS</b> with certificates from Let’s Encrypt</li><li><b>Password-protected console</b> on your own domain</li><li><b>Private by default.</b> Give each cloud API its own address and an IP allowlist when you’re ready</li><li><b>One Docker Compose file</b> runs the whole stack</li></ul>
 </div></section>
+
+<section class="wrap close"><h2>Bring the cloud home</h2><p class="lead">Give your agents a cloud they can break without breaking anything that matters.</p><div class="acts"><a class="btn" href="#start">Get started</a><a class="btn btn-ghost" href="features/">See every service</a></div></section>
 </main>
 <footer class="wrap">
   <div class="foot"><a class="logo" href="#main"><img src="assets/logo.svg" alt="" width="40" height="40">Loopback Cloud</a>

@@ -5,7 +5,7 @@
 ## Agents
 
 - [Aletheia](https://abduljaleel.xyz/aletheia/): The unconcealment layer for autonomous agents. Agents already write code, route money and act on real infrastructure. Twelve products govern what they do, prove what they ship and control what they cost.
-- [ax](https://abduljaleel.xyz/ax/): The AI coding agent built without the trade-offs. ax works in your terminal with models from seven providers. It keeps costs in view, asks before it acts, and can send each prompt to the model that suits it best.
+- [ax](https://abduljaleel.xyz/ax/): The AI coding agent built without the trade-offs. ax works in your terminal with models from seven providers. It keeps costs in view, asks before it acts, and sends each prompt to the model that suits it best.
 - [EvolveHandsAI](https://abduljaleel.xyz/EvolveHandsAI/): Code that breeds better code. Give it a Python function and a goal. AI models write new versions, your machine tests every one, and only measured improvements survive.
 - [Wharf](https://abduljaleel.xyz/wharf/): A dock for your Managed Agents. An MCP server that puts Anthropic’s Managed Agents behind a conversation. Deploy, message, update and retire agents without leaving the chat.
 - [AgentBeing](https://agentbeing.vercel.app/): The platform that turns coding agents into real teammates. Assign tasks, track progress and build shared skills. Manage your people and your agents in one place.
