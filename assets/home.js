@@ -60,7 +60,7 @@
       { transform: `translate(${dx}px,${dy}px) scale(${s})` }
     ], { duration: 560 }).finished.catch(() => {}).then(() => { copy.remove(); done(); });
   }
-  const shape = tool => tool.querySelector(".thing use:last-child").getAttribute("href");
+  const shape = tool => tool.querySelector(".thing use").getAttribute("href");
   const hook = tool => { const p = page(tool.querySelector(".peg")); return { x: p.x + p.w / 22, y: p.y + p.h * 34 / 240, w: p.w * 200 / 220 }; };
 
   function quiet(tool) {
@@ -108,6 +108,12 @@
   }
 
   tools.forEach(tool => tool.addEventListener("click", () => take(tool)));
+  document.querySelectorAll("a[data-tool]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const tool = tools.find(t => t.parentElement.id === a.dataset.tool);
+    take(tool);
+    job(tool).querySelector("h2").focus({ preventScroll: true });
+  }));
   document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", putBack));
   document.querySelectorAll("[data-live]").forEach(b => b.addEventListener("click", () => {
     const glass = b.closest(".glass"), img = glass.querySelector("img"), on = glass.classList.toggle("live");
