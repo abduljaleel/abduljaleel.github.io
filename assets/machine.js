@@ -403,7 +403,7 @@ const Mech = (() => {
   links.forEach((a, i) => { a.addEventListener('pointerenter', () => wake(i)); a.addEventListener('pointerleave', () => wake(-1)); a.addEventListener('focus', () => wake(i)); a.addEventListener('blur', () => wake(-1)); });
   watch(hero, on => { seen = on; if (on) { last = performance.now(); turn(); } });
   new IntersectionObserver(([e], me) => { if (e.isIntersecting) { begun = true; me.disconnect(); wake(-1); } }, { rootMargin: '0px 0px -35% 0px' }).observe(index);
-  build.addEventListener('click', () => { apart = !apart; begun = true; build.textContent = apart ? 'Put it together' : 'Take it apart'; wake(-1); });
+  build.addEventListener('click', () => { apart = !apart; begun = true; build.textContent = apart ? 'See it assembled' : 'See the parts'; wake(-1); });
   addEventListener('scroll', () => turn(), { passive: true });
 
   const fit = () => { arrange(); last = performance.now(); turn(); };
