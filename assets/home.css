@@ -172,8 +172,7 @@ footer :focus-visible{outline-color:var(--board)}
 .bets p{margin-top:12px;line-height:1.42;color:#dfe5f1;max-width:34em}
 .bets .wrong{color:#fff}
 .bets .wrong b{font-weight:600;color:var(--gilt)}
-.bets a,.thanks a{color:#fff;text-underline-offset:.2em}
-.thanks{margin-top:44px;color:#ccd5e6;font-size:18px;line-height:1.5}
+.bets a{color:#fff;text-underline-offset:.2em}
 .ahead .btn{background:var(--gilt);border-color:var(--gilt);color:#0b1228}
 .ahead .btn.line{background:none;color:#fff;border-color:#8a96b8}
 .wheel{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;margin-top:18px}
