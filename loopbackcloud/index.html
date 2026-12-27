@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Loopback Cloud — the local cloud for AI agents</title>
-  <meta name="description" content="Loopback Cloud is the local cloud for AI agents — run AWS, Azure, and GCP on your machine so agents provision, inspect, and stress real resources over MCP with zero spend and zero blast radius. Same SDKs, CLIs, and IaC, one unified console, a gated multicloud interconnect, and an offline GenAI gateway behind Bedrock, Azure OpenAI, and Vertex AI. No account, no auth token. Just docker compose up." />
+  <meta name="description" content="Loopback Cloud is the local cloud for AI agents — run AWS, Azure, and GCP on your machine so agents provision, inspect, and stress emulated resources over MCP with no spend and no real accounts. Same SDKs, CLIs, and IaC, one unified console, a gated multicloud interconnect, and an offline GenAI gateway behind Bedrock, Azure OpenAI, and Vertex AI. No account, no auth token. Build it from source with Docker Compose." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#07080c" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
@@ -17,8 +17,10 @@
     "name": "Loopback Cloud",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Docker",
-    "description": "The local cloud for AI agents — a free emulator for AWS, Azure, and GCP that lets agents provision, inspect, and stress real cloud resources over MCP with zero spend and zero blast radius. Includes a unified console, multicloud interconnect, chaos engineering, a time-travel clock, a cost lab, state snapshots, and an offline GenAI gateway.",
+    "description": "The local cloud for AI agents — a free emulator for AWS, Azure, and GCP that lets agents provision, inspect, and stress emulated cloud resources over MCP with no spend and no real accounts. Includes a unified console, multicloud interconnect, chaos engineering, a time-travel clock, a cost lab, state snapshots, and an offline GenAI gateway.",
     "url": "https://abduljaleel.xyz/loopbackcloud/",
+    "isBasedOn": { "@type": "SoftwareSourceCode", "name": "Floci", "codeRepository": "https://github.com/floci-io/floci", "author": { "@type": "Person", "name": "Hector Ventura" } },
+    "license": "https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -26,14 +28,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abduljaleel.xyz/loopbackcloud/" />
   <meta property="og:title" content="Loopback Cloud — the local cloud for AI agents" />
-  <meta property="og:description" content="The local cloud for AI agents. AWS, Azure, and GCP emulated locally so agents provision and stress real resources over MCP with zero spend and zero blast radius — behind one console, with a multicloud interconnect and an offline GenAI gateway. No account. Just docker compose up." />
+  <meta property="og:description" content="The local cloud for AI agents. AWS, Azure, and GCP emulated locally so agents provision and stress emulated resources over MCP with no spend and no real accounts — behind one console, with a multicloud interconnect and an offline GenAI gateway. No account. Build it from source with Docker Compose." />
   <meta property="og:image" content="https://abduljaleel.xyz/loopbackcloud/assets/console-preview.png" />
   <meta property="og:image:width" content="1440" />
   <meta property="og:image:height" content="900" />
   <meta property="og:image:alt" content="The Loopback Cloud console showing local AWS, Azure, and GCP resources in one UI" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Loopback Cloud — the local cloud for AI agents" />
-  <meta name="twitter:description" content="AWS, Azure, and GCP emulated locally so agents provision and stress real resources over MCP with zero spend and zero blast radius. No account. Just docker compose up." />
+  <meta name="twitter:description" content="AWS, Azure, and GCP emulated locally so agents provision and stress emulated resources over MCP with no spend and no real accounts. No account. Build it from source with Docker Compose." />
   <meta name="twitter:image" content="https://abduljaleel.xyz/loopbackcloud/assets/console-preview.png" />
 
   <style>
@@ -393,16 +395,17 @@
         <span class="badge-pill"><span class="dot"></span> <b>AWS · Azure · GCP</b> &nbsp;the local cloud for agents</span>
         <h1>The local cloud<br /><span class="grad">for AI agents.</span></h1>
         <p class="lede">Loopback Cloud runs AWS, Azure, and GCP on your machine so agents — and the people
-          building them — provision and stress real resources over MCP with zero spend and zero blast
-          radius. The same SDKs, CLIs, and IaC you already use, behind one unified console with a gated
-          multicloud interconnect. No account, no auth token, no feature gates. Just <code>docker compose up</code>.</p>
+          building them — provision and stress emulated resources over MCP with no spend and no real
+          accounts. The same SDKs, CLIs, and IaC you already use, behind one unified console with a gated
+          multicloud interconnect. No account, no auth token, no feature gates. Clone the
+          <a href="https://github.com/abduljaleel/loopbackcloud">repository</a> and build it with Docker Compose.</p>
 
         <div class="cmd-tabs" id="cmdTabs">
-          <button class="on" type="button" aria-pressed="true" data-cmd="docker compose up">Run it</button>
+          <button class="on" type="button" aria-pressed="true" data-cmd="docker compose -f docker-compose.multicloud.yml up --build">Run it</button>
           <button type="button" aria-pressed="false" data-cmd="claude mcp add --transport http loopback http://localhost:4566/_loopback/mcp">Connect an agent</button>
         </div>
         <div class="cmd">
-          <span><span class="pr">$</span> <span class="ct" id="cmdtext">docker compose up</span></span>
+          <span><span class="pr">$</span> <span class="ct" id="cmdtext">docker compose -f docker-compose.multicloud.yml up --build</span></span>
           <button id="copyBtn" type="button" aria-label="Copy command">Copy</button>
         </div>
 
@@ -428,7 +431,7 @@
           <span class="t">bash — loopback-cloud</span>
         </div>
 <pre class="reveal-lines"><span class="ln c"># one stack — AWS, Azure &amp; GCP on localhost</span>
-<span class="ln"><span class="p">$</span> docker compose up</span>
+<span class="ln"><span class="p">$</span> docker compose -f docker-compose.multicloud.yml up</span>
 <span class="ln"><span class="ok">✓</span> <span class="aws">AWS</span>   ready on :4566</span>
 <span class="ln"><span class="ok">✓</span> <span class="az">Azure</span> ready on :4577</span>
 <span class="ln"><span class="ok">✓</span> <span class="gc">GCP</span>   ready on :4588</span>
@@ -438,7 +441,7 @@
 <span class="ln"><span class="p">$</span> gcloud storage buckets create <span class="c"># GCP</span></span>
 <span class="ln"> </span>
 <span class="ln"><span class="p">$</span> claude mcp add loopback <span class="s">:4566/_loopback/mcp</span></span>
-<span class="ln"><span class="ok">✓</span> agent connected — <span class="k">42 tools</span>, zero blast radius<span class="cur"></span></span></pre>
+<span class="ln"><span class="ok">✓</span> agent connected — <span class="k">78 tools</span>, no real accounts<span class="cur"></span></span></pre>
       </div>
     </div>
 
@@ -446,9 +449,9 @@
     <div class="strip">
       <div class="wrap strip-in">
         <span class="lab">One stack · three clouds</span>
-        <span class="cloudchip" style="color:var(--aws)"><span class="d"></span>AWS <small>62 services</small></span>
-        <span class="cloudchip" style="color:var(--azure)"><span class="d"></span>Azure <small>30 services</small></span>
-        <span class="cloudchip" style="color:var(--gcp)"><span class="d"></span>GCP <small>26 services</small></span>
+        <span class="cloudchip" style="color:var(--aws)"><span class="d"></span>AWS <small>65 services</small></span>
+        <span class="cloudchip" style="color:var(--azure)"><span class="d"></span>Azure <small>20 services</small></span>
+        <span class="cloudchip" style="color:var(--gcp)"><span class="d"></span>GCP <small>15 services</small></span>
       </div>
     </div>
   </div>
@@ -457,10 +460,10 @@
   <section style="padding:60px 0 12px">
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><div class="v" data-count="24">24<small> ms</small></div><div class="k">Cold start (native)</div></div>
-        <div class="stat"><div class="v" data-count="13">13<small> MiB</small></div><div class="k">Idle memory</div></div>
-        <div class="stat"><div class="v" data-count="118">118</div><div class="k">Services across clouds</div></div>
+        <div class="stat"><div class="v" data-count="100">100</div><div class="k">Services across clouds</div></div>
+        <div class="stat"><div class="v" data-count="121">121</div><div class="k">MCP tools for agents</div></div>
         <div class="stat"><div class="v" data-count="3">3</div><div class="k">Clouds, one console</div></div>
+        <div class="stat"><div class="v">0</div><div class="k">Accounts or tokens needed</div></div>
       </div>
     </div>
   </section>
@@ -488,8 +491,8 @@
         </div>
         <div class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
-          <h3>Starts in milliseconds</h3>
-          <p>A GraalVM native image with a ~24&nbsp;ms cold start and ~13&nbsp;MiB idle footprint. Fast enough to spin up fresh in every test.</p>
+          <h3>Small enough for CI</h3>
+          <p>One process per cloud, with most services running inside it. Start a fresh emulator for each test run and throw it away afterwards.</p>
         </div>
         <div class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 7.6 10 10M17 7.6 14 10"/></svg></div>
@@ -582,7 +585,7 @@
         <div class="feat reveal">
           <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 2h8"/><path d="M9 13h.01M15 13h.01"/></svg></div>
           <h3>Agent-native (MCP)</h3>
-          <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents build real infra, inspect every cloud, and drive every lab — <strong>85 tools</strong> (42 AWS / 24 Azure / 19 GCP), zero spend, zero blast radius.</p>
+          <p>A built-in Model Context Protocol server at <code>/_loopback/mcp</code> lets AI agents build real infra, inspect every cloud, and drive every lab — <strong>121 tools</strong> (78 AWS / 24 Azure / 19 GCP), no spend, no real accounts.</p>
           <p>Structured JSON responses map to <code>/_loopback/*</code> and cloud-native APIs so agents chain provision, chaos, clock, cost, snapshot, interconnect, and GenAI steps reliably.</p>
         </div>
         <div class="feat reveal">
@@ -682,7 +685,7 @@
     "params":{"name":"create_bucket","arguments":{"name":"agent-made"}}}'</span>
 <span class="ok">{"result":{"structuredContent":{"bucket":"agent-made","created":true}}}</span>
 
-<span class="c"># 42 AWS / 24 Azure / 19 GCP tools: inspect, provision, chaos, clock, GenAI</span></pre>
+<span class="c"># 78 AWS / 24 Azure / 19 GCP tools: inspect, provision, chaos, clock, GenAI</span></pre>
         </div>
       </div>
 
@@ -692,8 +695,8 @@
 <pre><span class="p">$</span> curl -s localhost:4566/_loopback/state/export &gt; snapshot.json
 <span class="c"># … run a destructive test, break everything …</span>
 <span class="p">$</span> curl -s localhost:4566/_loopback/state/import --data-binary @snapshot.json
-<span class="ok">{"restoredEntries":128,"skippedStores":0}</span>
-<span class="c"># every service, every account — back exactly as it was</span></pre>
+<span class="ok">{"restoredEntries":128,"deferredStores":[]}</span>
+<span class="c"># every in-process store, every account, S3 objects included</span></pre>
         </div>
       </div>
     </div>
@@ -710,8 +713,8 @@
         <div class="step reveal">
           <div class="n">1</div>
           <h3>Boot the stack</h3>
-          <p>Start AWS, Azure, and GCP locally with a single command.</p>
-          <code><b>docker compose up</b></code>
+          <p>Clone the repository; Compose builds and starts AWS, Azure, and GCP.</p>
+          <code>git clone https://github.com/<wbr />abduljaleel/loopbackcloud<br />cd loopbackcloud<br /><b>docker compose -f docker-compose.multicloud.yml up --build</b></code>
         </div>
         <div class="step reveal">
           <div class="n">2</div>
@@ -794,35 +797,36 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Coverage</span>
-        <h2>118 services across three clouds</h2>
-        <p>62 AWS · 30 Azure · 26 GCP. Real Docker-backed engines where fidelity matters, fast in-process emulation everywhere else — including DynamoDB <code>SearchVectors</code> and an AI suite in every cloud.</p>
+        <h2>100 services across three clouds</h2>
+        <p>65 AWS · 20 Azure · 15 GCP. Real Docker-backed engines where fidelity matters, fast in-process emulation everywhere else — including DynamoDB <code>SearchVectors</code> and an AI suite in every cloud.</p>
       </div>
 
       <div class="svc-tabs reveal" id="svcTabs">
-        <button class="on" data-cloud="aws"><span class="d" style="background:var(--aws)"></span>AWS <span class="ct">62</span></button>
-        <button data-cloud="azure"><span class="d" style="background:var(--azure)"></span>Azure <span class="ct">30</span></button>
-        <button data-cloud="gcp"><span class="d" style="background:var(--gcp)"></span>GCP <span class="ct">26</span></button>
+        <button class="on" data-cloud="aws"><span class="d" style="background:var(--aws)"></span>AWS <span class="ct">65</span></button>
+        <button data-cloud="azure"><span class="d" style="background:var(--azure)"></span>Azure <span class="ct">20</span></button>
+        <button data-cloud="gcp"><span class="d" style="background:var(--gcp)"></span>GCP <span class="ct">15</span></button>
       </div>
 
       <div class="svc-panel on" data-cloud="aws">
         <div class="chips">
-          <span class="chip">S3</span><span class="chip">DynamoDB · SearchVectors</span><span class="chip"><span class="dk"></span>Lambda</span><span class="chip">SQS</span><span class="chip">SNS</span><span class="chip">EventBridge</span><span class="chip">EventBridge Pipes</span><span class="chip">Scheduler</span><span class="chip">Step Functions</span><span class="chip">IAM</span><span class="chip">KMS</span><span class="chip">Secrets Manager</span><span class="chip">Cognito</span><span class="chip">API Gateway</span><span class="chip">API Gateway v2</span><span class="chip">CloudFormation</span><span class="chip">CloudWatch Logs</span><span class="chip">CloudWatch Metrics</span><span class="chip">SSM</span><span class="chip">Kinesis</span><span class="chip">Data Firehose</span><span class="chip">Glue</span><span class="chip">Athena</span><span class="chip"><span class="dk"></span>OpenSearch</span><span class="chip"><span class="dk"></span>RDS</span><span class="chip"><span class="dk"></span>ElastiCache</span><span class="chip"><span class="dk"></span>Neptune</span><span class="chip"><span class="dk"></span>MSK</span><span class="chip"><span class="dk"></span>ECS</span><span class="chip"><span class="dk"></span>EC2</span><span class="chip"><span class="dk"></span>EKS</span><span class="chip">ECR</span><span class="chip"><span class="dk"></span>CodeBuild</span><span class="chip">CodeDeploy</span><span class="chip">Auto Scaling</span><span class="chip">ELB v2</span><span class="chip">ACM</span><span class="chip">Route 53</span><span class="chip">CloudFront</span><span class="chip">SES</span><span class="chip">Transfer Family</span><span class="chip">AppConfig</span><span class="chip">AppConfig Data</span><span class="chip">Backup</span><span class="chip">Config</span><span class="chip">Bedrock</span><span class="chip">Bedrock Runtime</span><span class="chip">Bedrock Mantle</span><span class="chip">Bedrock AgentCore</span><span class="chip">Bedrock AgentCore Control</span><span class="chip">Comprehend</span><span class="chip">Translate</span><span class="chip">Rekognition</span><span class="chip">Polly</span><span class="chip">Textract</span><span class="chip">Transcribe</span><span class="chip">Cost Explorer</span><span class="chip">Cost &amp; Usage Reports</span><span class="chip">Pricing</span><span class="chip">BCM Data Exports</span><span class="chip">Resource Groups Tagging</span><span class="chip">Resilience Hub</span>
+          <span class="chip">S3</span><span class="chip">DynamoDB · SearchVectors</span><span class="chip"><span class="dk"></span>Lambda</span><span class="chip">SQS</span><span class="chip">SNS</span><span class="chip">EventBridge</span><span class="chip">EventBridge Pipes</span><span class="chip">Scheduler</span><span class="chip">Step Functions</span><span class="chip">IAM</span><span class="chip">KMS</span><span class="chip">Secrets Manager</span><span class="chip">Cognito</span><span class="chip">API Gateway</span><span class="chip">API Gateway v2</span><span class="chip">CloudFormation</span><span class="chip">CloudWatch Logs</span><span class="chip">CloudWatch Metrics</span><span class="chip">SSM</span><span class="chip">Kinesis</span><span class="chip">Data Firehose</span><span class="chip">Glue</span><span class="chip">Athena</span><span class="chip"><span class="dk"></span>OpenSearch</span><span class="chip"><span class="dk"></span>RDS</span><span class="chip"><span class="dk"></span>ElastiCache</span><span class="chip"><span class="dk"></span>Neptune</span><span class="chip"><span class="dk"></span>MSK</span><span class="chip"><span class="dk"></span>ECS</span><span class="chip"><span class="dk"></span>EC2</span><span class="chip"><span class="dk"></span>EKS</span><span class="chip">ECR</span><span class="chip"><span class="dk"></span>CodeBuild</span><span class="chip">CodeDeploy</span><span class="chip">Auto Scaling</span><span class="chip">ELB v2</span><span class="chip">ACM</span><span class="chip">Route 53</span><span class="chip">CloudFront</span><span class="chip">SES</span><span class="chip">Transfer Family</span><span class="chip">AppConfig</span><span class="chip">AppConfig Data</span><span class="chip">Backup</span><span class="chip">Config</span><span class="chip">Bedrock</span><span class="chip">Bedrock Runtime</span><span class="chip">Bedrock Mantle</span><span class="chip">Bedrock AgentCore</span><span class="chip">Bedrock AgentCore Control</span><span class="chip">Comprehend</span><span class="chip">Translate</span><span class="chip">Rekognition</span><span class="chip">Polly</span><span class="chip">Textract</span><span class="chip">Transcribe</span><span class="chip">Cost Explorer</span><span class="chip">Cost &amp; Usage Reports</span><span class="chip">Pricing</span><span class="chip">BCM Data Exports</span><span class="chip">Resource Groups Tagging</span><span class="chip">Resilience Hub</span><span class="chip">Organizations</span><span class="chip">Agent Registry</span><span class="chip">Agent Registry Control</span>
         </div>
       </div>
 
       <div class="svc-panel" data-cloud="azure">
         <div class="chips">
-          <span class="chip">Blob Storage</span><span class="chip">Queue Storage</span><span class="chip">Table Storage</span><span class="chip"><span class="dk"></span>Cosmos DB</span><span class="chip"><span class="dk"></span>Azure SQL</span><span class="chip"><span class="dk"></span>Service Bus</span><span class="chip"><span class="dk"></span>Event Hubs</span><span class="chip">Event Grid</span><span class="chip"><span class="dk"></span>Virtual Machines</span><span class="chip"><span class="dk"></span>Functions</span><span class="chip"><span class="dk"></span>AKS</span><span class="chip">ACR</span><span class="chip"><span class="dk"></span>Container Apps Sandboxes</span><span class="chip">Key Vault</span><span class="chip">App Configuration</span><span class="chip">Resource Manager</span><span class="chip">Azure OpenAI</span><span class="chip">AI Language</span><span class="chip">AI Translator</span><span class="chip">Azure SRE Agent</span><span class="chip">Azure Cache for Redis</span><span class="chip">Logic Apps</span><span class="chip">API Management</span><span class="chip">Load Balancer</span><span class="chip">Azure DNS</span><span class="chip">Monitor</span><span class="chip">Entra ID</span><span class="chip">Cost Management</span><span class="chip">Azure DevOps</span><span class="chip">Communication Email</span>
+          <span class="chip">Blob Storage</span><span class="chip">Queue Storage</span><span class="chip">Table Storage</span><span class="chip"><span class="dk"></span>Cosmos DB</span><span class="chip"><span class="dk"></span>Azure SQL</span><span class="chip"><span class="dk"></span>Service Bus</span><span class="chip"><span class="dk"></span>Event Hubs</span><span class="chip"><span class="dk"></span>Virtual Machines</span><span class="chip"><span class="dk"></span>Functions</span><span class="chip"><span class="dk"></span>AKS</span><span class="chip">ACR</span><span class="chip"><span class="dk"></span>Container Apps Sandboxes</span><span class="chip">Key Vault</span><span class="chip">App Configuration</span><span class="chip">Entra ID</span><span class="chip">Resource Manager</span><span class="chip">Azure OpenAI</span><span class="chip">AI Language</span><span class="chip">AI Translator</span><span class="chip">Azure SRE Agent</span>
         </div>
       </div>
 
       <div class="svc-panel" data-cloud="gcp">
         <div class="chips">
-          <span class="chip">Cloud Storage</span><span class="chip">Firestore</span><span class="chip">Datastore</span><span class="chip">Cloud SQL</span><span class="chip">Memorystore</span><span class="chip">Pub/Sub</span><span class="chip">Cloud Tasks</span><span class="chip"><span class="dk"></span>Managed Kafka</span><span class="chip">Eventarc</span><span class="chip">Cloud Scheduler</span><span class="chip">Secret Manager</span><span class="chip">IAM</span><span class="chip">Cloud KMS</span><span class="chip"><span class="dk"></span>GKE</span><span class="chip">Compute Engine</span><span class="chip">Cloud Functions</span><span class="chip">Cloud Build</span><span class="chip">Workflows</span><span class="chip">Vertex AI</span><span class="chip">Natural Language</span><span class="chip">Cloud Translation</span><span class="chip">API Gateway</span><span class="chip">Cloud Load Balancing</span><span class="chip">Cloud DNS</span><span class="chip">Cloud Monitoring</span><span class="chip">Cloud Billing</span>
+          <span class="chip">Cloud Storage</span><span class="chip">Firestore</span><span class="chip">Datastore</span><span class="chip">Cloud SQL</span><span class="chip">Pub/Sub</span><span class="chip">Cloud Tasks</span><span class="chip"><span class="dk"></span>Managed Kafka</span><span class="chip">Secret Manager</span><span class="chip">IAM</span><span class="chip">Compute Engine</span><span class="chip">Cloud Functions</span><span class="chip">Vertex AI</span><span class="chip">Natural Language</span><span class="chip">Cloud Translation</span><span class="chip">API Gateway</span>
         </div>
       </div>
 
       <p class="svc-note"><span class="dk"></span> = real Docker-backed engine · everything else runs in-process</p>
+      <p class="svc-note" style="margin-top:14px">A service counts when its code is compiled in and it answers a request for one of its own operations. Not available: Azure Cache for Redis, Event Grid, Load Balancer, Azure DNS, Monitor, Cost Management, DevOps, Communication Email, Logic Apps, and API Management; and on GCP, Memorystore, Eventarc, Scheduler, KMS, Billing, GKE, Cloud Build, Workflows, Load Balancing, Cloud DNS, and Monitoring.</p>
       <p class="svc-note" style="margin-top:14px"><a href="features/" style="color:var(--accent-strong);font-weight:650">Full features list →</a></p>
     </div>
   </section>
@@ -833,7 +837,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Leaving LocalStack?</span>
         <h2>The no-strings-attached alternative</h2>
-        <p>LocalStack's community edition sunset in March 2026 — auth tokens required, security updates frozen. Loopback Cloud stays free and fast.</p>
+        <p>LocalStack's community edition sunset in March 2026 — auth tokens required, security updates frozen. Loopback Cloud stays free.</p>
       </div>
       <div class="cmp reveal">
         <table>
@@ -841,8 +845,6 @@
           <tbody>
             <tr><td>Auth token required</td><td class="y">No</td><td class="n">Yes</td></tr>
             <tr><td>Security updates</td><td class="y">Active</td><td class="n">Frozen</td></tr>
-            <tr><td>Cold start</td><td class="m">~24 ms</td><td class="m">~3.3 s</td></tr>
-            <tr><td>Idle memory</td><td class="m">~13 MiB</td><td class="m">~143 MiB</td></tr>
             <tr><td>Azure + GCP emulation</td><td class="y">Yes</td><td class="n">No</td></tr>
             <tr><td>Chaos · time travel · cost lab · snapshots</td><td class="y">Yes</td><td class="n">No</td></tr>
             <tr><td>MCP server + GenAI gateway</td><td class="y">Yes</td><td class="n">No</td></tr>
@@ -912,6 +914,7 @@
     </div>
     <div class="wrap foot" style="margin-top:18px">
       <p class="note">The entire cloud, looped back to <code style="font-family:var(--mono)">127.0.0.1</code></p>
+      <p class="note">Based on <a href="https://github.com/floci-io/floci">Floci</a> by Hector Ventura, used under the <a href="https://github.com/abduljaleel/loopbackcloud/blob/main/LICENSE">MIT License</a>.</p>
     </div>
   </footer>
 
