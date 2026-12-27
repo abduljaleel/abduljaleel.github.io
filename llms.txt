@@ -6,7 +6,7 @@
 
 - [Aletheia](https://abduljaleel.xyz/aletheia/): Infrastructure for autonomous AI agents, made up of twelve products.
 - [ax](https://abduljaleel.xyz/ax/): A coding agent for the terminal that picks the model for each turn.
-- [EvolveHandsAI](https://abduljaleel.xyz/EvolveHandsAI/): Breeds better versions of your code against a score you define.
+- [EvolveHandsAI](https://abduljaleel.xyz/EvolveHandsAI/): An app you install. Pick a Python function and say what better means; language models write new versions and the best ones breed.
 - [Wharf](https://abduljaleel.xyz/wharf/): An MCP server that runs Anthropic's Managed Agents from a chat.
 - [AgentBeing](https://agentbeing.vercel.app/): People and coding agents working on one team.
 
