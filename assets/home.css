@@ -98,10 +98,58 @@ html:not(.js) .js-only,.js:not(.ready) .job:not(#ax-job){display:none}
   .on .train a::before{content:"";position:absolute;left:0;top:calc(-1*var(--drop));width:var(--along);height:var(--across);transform:translate(-50%,-50%) rotate(var(--lean));border-radius:50%}
 }
 
-.who{background:var(--paper);padding-block:clamp(56px,7vw,110px)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,90px);font-size:21px}
-.who h2{font-size:25px;font-weight:600;margin-bottom:8px}
-.more a{display:inline-block;padding:9px 0;line-height:1.3;font-weight:500}
+.who{background:var(--paper);padding-block:clamp(52px,6vw,96px)}
+.who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px clamp(28px,5vw,90px);align-items:baseline}
+.who h2{font-size:25px;font-weight:600}
+.who p{font-size:clamp(22px,2.3vw,34px);line-height:1.32;max-width:34em;text-wrap:pretty}
+
+/* Things I've written: a page-a-day calendar on the wall. calendar.js tears the pages off. */
+.wrote{background:var(--birch);overflow:clip;padding-block:clamp(52px,6vw,92px)}
+.wrote .in{display:grid;grid-template:auto 1fr/minmax(0,440px) minmax(0,1fr);gap:0 clamp(36px,7vw,120px)}
+.wrote h2{grid-column:2;font-weight:600;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.032em;margin-bottom:26px}
+.pad{grid-area:1/1/3/2}
+.hang{position:relative;padding-block:60px .1px;transform-origin:50% 8px}
+.wire{position:absolute;inset:0 0 auto;width:100%;height:60px;fill:none;stroke:var(--ink);stroke-width:3;overflow:visible}
+.wire path{vector-effect:non-scaling-stroke}
+.nail{position:absolute;left:50%;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)}
+.bar{position:relative;z-index:30;margin-inline:-8px;height:52px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:5px;font-weight:600;font-size:22px;letter-spacing:.04em}
+.bar::before,.bar::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--birch)}
+.bar::after{order:2}
+.leaves{position:relative;display:grid;margin-bottom:calc(var(--left,9)*2px + 2px)}
+/* what is left of the pad, and the strip that stays when a page is torn off */
+.leaves::before{content:"";position:absolute;inset:auto 0 calc(var(--left,9)*-2px);height:40px;background:repeating-linear-gradient(0deg,#b99a5c 0 1px,#fffdf6 1px 2px);border-radius:0 0 3px 3px}
+.leaves::after{content:"";position:absolute;z-index:20;inset:0 0 auto;height:13px;background:#efe6cf;clip-path:polygon(0 0,100% 0,100% 60%,96% 90%,91% 55%,86% 80%,80% 60%,75% 100%,69% 62%,63% 78%,57% 50%,51% 88%,45% 60%,40% 82%,34% 56%,28% 96%,22% 64%,16% 84%,10% 52%,5% 86%,0 60%);opacity:0}
+.leaves.torn::after{opacity:1}
+.leaf{grid-area:1/1;visibility:hidden;position:relative;display:grid;grid-template:auto auto auto 1fr/1fr auto;align-content:start;gap:0 12px;min-height:500px;padding:26px 26px 14px;background:#fffdf6;color:var(--ink);transform-origin:50% 0}
+.leaf.on,.leaf.under,.leaf.off{visibility:visible}
+.leaf.on{z-index:10}.leaf.off{z-index:12;pointer-events:none}
+.ready-cal .leaf.on{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ready-cal .leaf.held{cursor:grabbing}
+.when b{display:block;font-weight:600;font-size:clamp(112px,36vw,168px);line-height:.8;letter-spacing:-.055em;margin:6px 0 20px -.045em}
+.when span{font-weight:500;font-size:21px;line-height:1.25}
+.red .when{color:#d92d1c}
+.leaf svg{width:clamp(96px,30vw,132px);height:auto;margin-top:4px;fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.leaf .name{grid-column:1/-1;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink);font-weight:600;font-size:26px;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+.leaf .name+p{grid-column:1/-1;margin-top:10px;line-height:1.38}
+.leaf a{grid-column:1/-1;align-self:end;justify-self:start;min-height:44px;display:flex;align-items:center;font-weight:600;text-underline-offset:.2em;text-decoration-thickness:2px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn.line{background:none;color:var(--ink)}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.posts h3{font-size:19px;font-weight:600;margin:0 0 4px}
+.posts ul{list-style:none;margin:0;padding:0}.posts ol{list-style:none;margin:0 0 26px;padding:0}
+.posts li a{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;min-height:46px;padding:10px 12px 10px 0;border-top:1px solid #14231f55;font-size:20px;line-height:1.28;text-decoration:none}
+.posts ul a{grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+.posts time{font-weight:600;padding-left:8px}
+.posts i{font-style:normal}
+.posts li a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.posts a[aria-current]{background:#fffdf6;border-radius:3px}
+.posts a[aria-current] time{color:#c02414}
+.all{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.2em}
+@media(max-width:899px){
+  .wrote .in{display:flex;flex-direction:column}
+  .pad{width:min(100%,440px);margin:0 auto 40px;padding-inline:8px}
+  .leaf{padding-inline:20px}
+}
 
 /* One hook is still empty */
 .next .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:center;padding-block:clamp(56px,7vw,100px)}
@@ -129,7 +177,7 @@ footer :focus-visible{outline-color:var(--board)}
 @media(max-width:599px){
   body{font-size:18px}
   header .in{padding-top:6px;flex-wrap:wrap;gap:0 16px}
-  header nav{gap:0 12px;justify-content:space-between;width:100%;max-width:340px}
+  header nav{gap:0 6px;justify-content:space-between;width:100%;max-width:400px}
   .hero{padding-block:8px 18px}
   h1{font-size:12.4vw}
   .hero p{font-size:18px}
@@ -140,8 +188,8 @@ footer :focus-visible{outline-color:var(--board)}
   .tag{font-size:15px}
   .glass{border-width:8px}
   .act{gap:14px}
-  .two,.next .in{grid-template-columns:1fr}
+  .who .in,.next .in{grid-template-columns:1fr}
   .next .peg{width:200px}
 }
-@media(max-width:359px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:359px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}header nav{gap:0 3px}header nav a{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

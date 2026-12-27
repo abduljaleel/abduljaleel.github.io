@@ -35,6 +35,7 @@
   <script>document.documentElement.className = "js"</script>
   <script src="assets/home.js" defer></script>
   <script src="assets/machine.js" defer></script>
+  <script src="assets/calendar.js" defer></script>
 
   <script type="application/ld+json">
 {
@@ -308,7 +309,7 @@
 
   <header><div class="in">
     <a class="me" href="/">Abdul Jaleel Kavungal</a>
-    <nav aria-label="Main"><a href="#board">Products</a><a href="#about">About</a><a href="https://github.com/abduljaleel">GitHub</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#board">Products</a><a href="#about">About</a><a href="#writing">Writing</a><a href="https://github.com/abduljaleel">GitHub</a><a href="#contact">Contact</a></nav>
   </div></header>
 
   <main>
@@ -515,20 +516,115 @@
       </ul></nav>
     </section>
 
-    <section class="who" id="about" aria-label="About"><div class="in">
-      <div class="two">
-        <div>
-          <h2>Who makes these</h2>
-          <p>I’m Abdul Jaleel Kavungal, an engineering leader in Melbourne, Australia. I build systems where people and agents can work together and still trust the result.</p>
+    <section class="who" id="about" aria-labelledby="who"><div class="in">
+      <h2 id="who">Who makes these</h2>
+      <p>I’m Abdul Jaleel Kavungal, an engineering leader in Melbourne, Australia. I build systems where people and agents can work together and still trust the result.</p>
+    </div></section>
+
+    <section class="wrote" id="writing" aria-labelledby="wrote"><div class="in">
+      <h2 id="wrote">Things I’ve written</h2>
+      <div class="pad" role="group" aria-label="Calendar, with an article on each page">
+        <div class="hang">
+          <svg class="wire" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M200 8L70 60M200 8L330 60"/></svg><i class="nail"></i>
+          <div class="bar"><span>2026</span></div>
+          <div class="leaves">
+          <article class="leaf on red">
+            <p class="when"><b>25</b><span>Friday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 28a35 35 0 1 0 40 0"/><path d="M60 12v38" stroke="#d92d1c"/><path d="M46 92l-9 18h-9M75 92l9 18h9"/></svg>
+            <p class="name">Why Turning Off an AI Agent Is Harder Than Turning Off a Server</p>
+            <p>Most 2027 plans only list new agents to launch. Retiring old ones safely takes explicit refusals and rehearsed rollbacks.</p>
+            <a href="https://abduljaleelkavungal.medium.com/why-turning-off-an-ai-agent-is-harder-than-turning-off-a-server-798fbcaf0fa2">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>24</b><span>Thursday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="34" width="100" height="70" rx="9"/><path d="M42 34V18h36v16"/><path d="M44 84h32M48 84V70a12 12 0 0 1 24 0v14z" stroke="#d92d1c" fill="#d92d1c"/><path d="M60 50v6M57 94h6" stroke="#d92d1c"/></svg>
+            <p class="name">The Trick Airport Security Uses to Test Its Own Alarms</p>
+            <p>A METR study inside Anthropic shows how agent alerts vanish before reaching humans, and why continuous drills matter.</p>
+            <a href="https://abduljaleelkavungal.medium.com/the-trick-airport-security-uses-to-test-its-own-alarms-20b1dda361fa">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>23</b><span>Wednesday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 10v64M14 26l56 32M14 58l56-32M33 15l9 8 9-8M33 69l9-8 9 8"/><path d="M66 66l44 44M86 86l12-12M98 98l12-12" stroke="#d92d1c"/></svg>
+            <p class="name">When Your Holiday Code Freeze Leaves the Agents Holding the Keys</p>
+            <p>Pausing deployments for Christmas leaves autonomous software running on standing permissions while almost nobody is watching.</p>
+            <a href="https://abduljaleelkavungal.medium.com/when-your-holiday-code-freeze-leaves-the-agents-holding-the-keys-346bb52c43e6">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>21</b><span>Monday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="27" y="8" width="66" height="104" rx="12"/><path d="M53 99h14"/><path d="M38 52q22-26 44 0-22 26-44 0z" stroke="#d92d1c"/><circle cx="60" cy="52" r="5" fill="#d92d1c" stroke="#d92d1c"/></svg>
+            <p class="name">When Encryption Ends at the Screen</p>
+            <p>Signal’s warning on OS agents and a UK order keeping WhatsApp open to rivals point to a new boundary for enterprise security.</p>
+            <a href="https://abduljaleelkavungal.medium.com/when-encryption-ends-at-the-screen-3e22e76d4060">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>18</b><span>Friday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M54 22H36a25 25 0 0 0 0 50h12l-6-14 12-9-8-13z"/><path d="M66 44h18a25 25 0 0 1 0 50H60l8-13-10-11 12-10z"/><circle cx="86" cy="69" r="9" fill="#d92d1c" stroke="#d92d1c"/></svg>
+            <p class="name">What Happens After a Privacy Switch Splits</p>
+            <p>Unbundling Google’s master activity setting gives model training its own name, while leaving teams and AI agents with more controls to map.</p>
+            <a href="https://abduljaleelkavungal.medium.com/what-happens-after-a-privacy-switch-splits-560747661d6c">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>17</b><span>Thursday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 14h100v70H54l-24 24V84H10z"/><path d="M32 36l14 13-14 13M58 63h26" stroke="#d92d1c"/></svg>
+            <p class="name">When the Install Guide Becomes a Sentence for Your Agent</p>
+            <p>Two developer-platform welcome emails point coding agents at vendor setup pages, which deserve the review we give to code.</p>
+            <a href="https://abduljaleelkavungal.medium.com/when-the-install-guide-becomes-a-sentence-for-your-agent-6afcfaa6f4e3">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>16</b><span>Wednesday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="12" width="26" height="26" rx="3"/><rect x="12" y="50" width="26" height="26" rx="3"/><rect x="12" y="88" width="26" height="22" rx="3"/><path d="M56 25h52M56 63h40M56 99h46"/><path d="M17 22l8 8 20-24M17 60l8 8 20-24M17 97l8 8 20-24" stroke="#d92d1c"/></svg>
+            <p class="name">The Defaults Your Vendors Set for You in December</p>
+            <p>Two December notices, one from Google and one from AWS, show how much gets decided for the people who do nothing.</p>
+            <a href="https://abduljaleelkavungal.medium.com/the-defaults-your-vendors-set-for-you-in-december-e80b590fce2b">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>12</b><span>Saturday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="18" width="38" height="38" rx="3"/><path d="M29 8v10M45 8v10M29 56v10M45 56v10M8 29h10M8 45h10"/><rect x="64" y="64" width="38" height="38" rx="3"/><path d="M75 102v10M91 102v10M102 75h10M102 91h10"/><path d="M70 24h20v24M80 40l10 10 10-10" stroke="#d92d1c"/></svg>
+            <p class="name">What AMD’s Agent-Ported CUDA Projects Say About Where Switching Costs Live</p>
+            <p>AMD’s 11 December report on porting open-source GPU software with coding agents points to where switching costs sit.</p>
+            <a href="https://abduljaleelkavungal.medium.com/what-amds-agent-ported-cuda-projects-say-about-where-switching-costs-live-a2087c3665d7">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>11</b><span>Friday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 9h56l24 24v78H20z"/><path d="M52 44q-9 0-9 9v5q0 7-7 7 7 0 7 7v5q0 9 9 9M68 44q9 0 9 9v5q0 7 7 7-7 0-7 7v5q0 9-9 9" stroke="#d92d1c"/></svg>
+            <p class="name">Are Agent Instruction Files Growing Into a Programming Language?</p>
+            <p>Agent teams started with plain English. The instruction files they commit keep growing templates, fixed formats and schemas.</p>
+            <a href="https://abduljaleelkavungal.medium.com/are-agent-instruction-files-growing-into-a-programming-language-c8fe5beb86de">Read it on Medium</a>
+          </article>
+          <article class="leaf">
+            <p class="when"><b>4</b><span>Friday<br>December</span></p>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="36" y="7" width="48" height="106" rx="14"/><circle cx="60" cy="31" r="9"/><circle cx="60" cy="60" r="9"/><circle cx="60" cy="89" r="10" fill="#168a4e" stroke="#168a4e"/><path d="M14 74l8 15-8 15M106 74l-8 15 8 15" stroke="#168a4e"/></svg>
+            <p class="name">How Much of an Agent’s Rulebook Does AWS Greenlight Actually Prove?</p>
+            <p>AWS put a theorem prover between AI agents and their tools. The maths is sound, and it covers less of the pipeline than buyers may assume.</p>
+            <a href="https://abduljaleelkavungal.medium.com/how-much-of-an-agents-rulebook-does-aws-greenlight-actually-prove-76b77f77d98d">Read it on Medium</a>
+          </article>
+          </div>
         </div>
-        <div>
-          <h2>Things I’ve written</h2>
-          <ul class="more">
-            <li><a href="https://abduljaleelkavungal.medium.com/context-graphs-the-trillion-dollar-opportunity-everyone-is-getting-wrong-192c37064926">Context graphs: the trillion-dollar opportunity everyone is getting wrong</a></li>
-            <li><a href="https://abduljaleelkavungal.medium.com/rag-how-to-unleash-the-full-potential-of-llms-in-question-answering-dbc472b23d21">RAG: how to unleash the full potential of LLMs in question answering</a></li>
-            <li><a href="https://abduljaleelkavungal.medium.com/">Everything on Medium</a></li>
-          </ul>
-        </div>
+        <p class="acts js-only"><button class="btn" type="button" data-tear>Tear off this page</button><button class="btn line" type="button" data-untear hidden>Put it back</button></p>
+        <p class="said" aria-live="polite"></p>
+      </div>
+      <div class="posts">
+        <h3>December</h3>
+        <ol class="dated">
+          <li><a href="https://abduljaleelkavungal.medium.com/why-turning-off-an-ai-agent-is-harder-than-turning-off-a-server-798fbcaf0fa2"><time datetime="2026-12-25">25</time><span>Why Turning Off an AI Agent Is Harder Than Turning Off a Server</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/the-trick-airport-security-uses-to-test-its-own-alarms-20b1dda361fa"><time datetime="2026-12-24">24</time><span>The Trick Airport Security Uses to Test Its Own Alarms</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/when-your-holiday-code-freeze-leaves-the-agents-holding-the-keys-346bb52c43e6"><time datetime="2026-12-23">23</time><span>When Your Holiday Code Freeze Leaves the Agents Holding the Keys</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/when-encryption-ends-at-the-screen-3e22e76d4060"><time datetime="2026-12-21">21</time><span>When Encryption Ends at the Screen</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/what-happens-after-a-privacy-switch-splits-560747661d6c"><time datetime="2026-12-18">18</time><span>What Happens After a Privacy Switch Splits</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/when-the-install-guide-becomes-a-sentence-for-your-agent-6afcfaa6f4e3"><time datetime="2026-12-17">17</time><span>When the Install Guide Becomes a Sentence for Your Agent</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/the-defaults-your-vendors-set-for-you-in-december-e80b590fce2b"><time datetime="2026-12-16">16</time><span>The Defaults Your Vendors Set for You in December</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/what-amds-agent-ported-cuda-projects-say-about-where-switching-costs-live-a2087c3665d7"><time datetime="2026-12-12">12</time><span>What AMD’s Agent-Ported CUDA Projects Say About Where Switching Costs Live</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/are-agent-instruction-files-growing-into-a-programming-language-c8fe5beb86de"><time datetime="2026-12-11">11</time><span>Are Agent Instruction Files Growing Into a Programming Language?</span></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/how-much-of-an-agents-rulebook-does-aws-greenlight-actually-prove-76b77f77d98d"><time datetime="2026-12-04">4</time><span>How Much of an Agent’s Rulebook Does AWS Greenlight Actually Prove?</span></a></li>
+        </ol>
+        <h3>Earlier in 2026</h3>
+        <ul>
+          <li><a href="https://abduljaleelkavungal.medium.com/leaderboard-theater-openai-quietly-stopped-believing-its-own-benchmark-93d3801fd67a"><span>Leaderboard Theater: OpenAI Quietly Stopped Believing Its Own Benchmark</span> <i>June</i></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/the-robots-are-going-public-engineais-hong-kong-filing-opens-china-s-humanoid-ipo-floodgates-82696a860523"><span>The Robots Are Going Public: EngineAI’s Hong Kong Filing Opens China’s Humanoid IPO Floodgates</span> <i>June</i></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/the-3-000-commit-day-why-your-coding-identity-just-went-extinct-81b4d4630096"><span>The 3,000-Commit Day: Why Your Coding Identity Just Went Extinct</span> <i>June</i></a></li>
+          <li><a href="https://abduljaleelkavungal.medium.com/context-graphs-the-trillion-dollar-opportunity-everyone-is-getting-wrong-192c37064926"><span>Context Graphs: The Trillion-Dollar Opportunity Everyone Is Getting Wrong</span> <i>January</i></a></li>
+        </ul>
+        <a class="all" href="https://abduljaleelkavungal.medium.com/">Everything on Medium</a>
       </div>
     </div></section>
 
