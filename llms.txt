@@ -1,6 +1,6 @@
 # Abdul Jaleel Kavungal
 
-> Abdul Jaleel Kavungal builds tools that keep AI agents, cloud work and software safe enough for real use. The homepage shows twelve of them, each behind glass and labelled with the trouble it is for.
+> Abdul Jaleel Kavungal builds trustworthy systems for the agent era: twelve tools that make AI agents, clouds and code safe to rely on.
 
 ## Agents
 
