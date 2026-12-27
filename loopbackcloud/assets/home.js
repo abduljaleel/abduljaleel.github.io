@@ -36,32 +36,32 @@ const draw = () => {
   };
   const la = link("Azure"), lg = link("GCP");
   const bolt = `<path class="bolt" d="M44 54l-22 44h20l-10 36 40-52h-22l14-28z" fill="#ffd23f"/>`;
-  z.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Three clouds tethered to a laptop. AWS is ${st.chaos ? "stormy: DynamoDB is failing" : "calm"}. The link to Azure is ${st.azure ? "open" : "closed"}. The link to GCP is ${st.gcp ? "open" : "closed"}.">
+  z.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Three clouds connected to a laptop. ${st.chaos ? "On AWS, DynamoDB is being throttled" : "AWS is healthy"}. The link to Azure is ${st.azure ? "open" : "closed"}. The link to GCP is ${st.gcp ? "open" : "closed"}.">
     <circle cx="${sx}" cy="${sy}" r="${m ? 34 : 58}" fill="#ffd23f"/>
     ${la[0]}${lg[0]}${cord("AWS")}${cord("Azure")}${cord("GCP")}
-    ${cloud("AWS", st.chaos ? "DynamoDB is failing" : "localhost:4566", ...p.AWS, st.chaos ? "#46527a" : "#ffc27a", st.chaos ? bolt : "", st.chaos ? "storm" : "")}
+    ${cloud("AWS", st.chaos ? "DynamoDB throttled" : "localhost:4566", ...p.AWS, st.chaos ? "#46527a" : "#ffc27a", st.chaos ? bolt : "", st.chaos ? "storm" : "")}
     ${cloud("Azure", "localhost:4577", ...p.Azure, "#a9d3ff")}${cloud("GCP", "localhost:4588", ...p.GCP, "#b8efc4")}${la[1]}${lg[1]}
     <rect x="0" y="${gy}" width="${W}" height="60" fill="#0b2352"/>
     <rect x="${cx - lw / 2}" y="${ly}" width="${lw}" height="${lh}" rx="14" fill="#0b2352"/><rect x="${cx - lw / 2 + 10}" y="${ly + 10}" width="${lw - 20}" height="${lh - 20}" rx="7" fill="#fff"/>
     <path d="M${cx - lw / 2 - 34} ${gy}l22-14h${lw + 24}l22 14z" fill="#c9d6ec"/>
     <text x="${cx}" y="${ly + lh / 2 - (m ? 8 : 6)}" text-anchor="middle" style="font:800 ${m ? 26 : 38}px Gabarito,sans-serif;fill:#0b2352">127.0.0.1</text>
-    <text x="${cx}" y="${ly + lh / 2 + (m ? 18 : 26)}" text-anchor="middle" class="cs">${st.day ? `Day ${st.day}: $${(0.0104 * 24 * st.day).toFixed(2)} saved` : "Spent so far: $0.00"}</text></svg>`;
+    <text x="${cx}" y="${ly + lh / 2 + (m ? 18 : 26)}" text-anchor="middle" class="cs">${st.day ? `Day ${st.day}: $${(0.0104 * 24 * st.day).toFixed(2)} saved` : "Cloud spend: $0.00"}</text></svg>`;
   $("hero").className = "hero" + (st.day > 24 ? " eve" : st.day > 15 ? " dusk" : "");
 };
 const api = "localhost:4566/_loopback";
 const say = {
-  "": ["Try the controls. Each one is a real feature, shown with the real command.", `$ <b>docker compose -f docker-compose.multicloud.yml up</b>\nAWS on :4566, Azure on :4577, GCP on :4588`],
-  chaos1: ["Half of all DynamoDB calls now fail with the error AWS sends when you’re going too fast. Does your app cope?", `$ <b>curl ${api}/chaos -H 'Content-Type: application/json' \\\n  -d '{"service":"dynamodb","errorCode":"ThrottlingException","probability":0.5}'</b>`],
-  chaos0: ["The storm has passed. One command clears every fault you’ve set.", `$ <b>curl -X DELETE ${api}/chaos</b>`],
-  link1: (c) => [`AWS can now call ${c}. Until you open a link, calls between clouds are refused with a 403, just as they would be without the network set up.`, `$ <b>curl -X POST ${api}/interconnects \\\n  -H 'Content-Type: application/json' -d '{"targetCloud":"${c.toLowerCase()}"}'</b>`],
-  link0: (c) => [`The link to ${c} is gone, and calls get a 403 again. A good way to see how your app handles a lost connection.`, `$ <b>curl -X DELETE ${api}/interconnects/&lt;id&gt;</b>`],
-  day: (d) => [`${d} day${d > 1 ? "s" : ""} later. Tokens have expired, old rows are gone and scheduled jobs have fired. One small server would have cost $${(0.0104 * 24 * d).toFixed(2)}. You paid nothing.`, `$ <b>curl -X POST ${api}/clock/advance \\\n  -H 'Content-Type: application/json' -d '{"days":${d}}'</b>`],
+  "": ["Try the controls. Each one shows a built-in feature and the command that runs it.", `$ <b>docker compose -f docker-compose.multicloud.yml up</b>\nAWS on :4566, Azure on :4577, GCP on :4588`],
+  chaos1: ["Half of all DynamoDB calls now return the throttling error AWS sends. Use it to test your retries and backoff.", `$ <b>curl ${api}/chaos -H 'Content-Type: application/json' \\\n  -d '{"service":"dynamodb","errorCode":"ThrottlingException","probability":0.5}'</b>`],
+  chaos0: ["All faults are cleared with one command.", `$ <b>curl -X DELETE ${api}/chaos</b>`],
+  link1: (c) => [`AWS can now reach ${c}. Until you authorise a link, interconnect calls are refused with a 403.`, `$ <b>curl -X POST ${api}/interconnects \\\n  -H 'Content-Type: application/json' -d '{"targetCloud":"${c.toLowerCase()}"}'</b>`],
+  link0: (c) => [`The link to ${c} is removed and calls return 403 again. Use it to test failover.`, `$ <b>curl -X DELETE ${api}/interconnects/&lt;id&gt;</b>`],
+  day: (d) => [`${d} day${d > 1 ? "s" : ""} later. DynamoDB items past their expiry are gone and due schedules have fired. A t3.micro server would have cost $${(0.0104 * 24 * d).toFixed(2)}. You paid nothing.`, `$ <b>curl -X POST ${api}/clock/advance \\\n  -H 'Content-Type: application/json' -d '{"days":${d}}'</b>`],
 };
 const tell = ([t, c]) => { $("say-t").textContent = t; $("say-c").innerHTML = c; };
 const flip = (id, key) => { st[key] = !st[key]; $(id).setAttribute("aria-pressed", st[key]); draw(); };
-$("k-chaos").onclick = () => { flip("k-chaos", "chaos"); $("k-chaos").textContent = st.chaos ? "Mend DynamoDB" : "Break DynamoDB"; tell(st.chaos ? say.chaos1 : say.chaos0); };
-$("k-azure").onclick = () => { flip("k-azure", "azure"); $("k-azure").textContent = st.azure ? "Cut the Azure link" : "Link AWS to Azure"; tell(say[st.azure ? "link1" : "link0"]("Azure")); };
-$("k-gcp").onclick = () => { flip("k-gcp", "gcp"); $("k-gcp").textContent = st.gcp ? "Cut the GCP link" : "Link AWS to GCP"; tell(say[st.gcp ? "link1" : "link0"]("GCP")); };
+$("k-chaos").onclick = () => { flip("k-chaos", "chaos"); $("k-chaos").textContent = st.chaos ? "Clear the fault" : "Throttle DynamoDB"; tell(st.chaos ? say.chaos1 : say.chaos0); };
+$("k-azure").onclick = () => { flip("k-azure", "azure"); $("k-azure").textContent = st.azure ? "Remove the Azure link" : "Link AWS to Azure"; tell(say[st.azure ? "link1" : "link0"]("Azure")); };
+$("k-gcp").onclick = () => { flip("k-gcp", "gcp"); $("k-gcp").textContent = st.gcp ? "Remove the GCP link" : "Link AWS to GCP"; tell(say[st.gcp ? "link1" : "link0"]("GCP")); };
 $("k-day").oninput = () => { st.day = +$("k-day").value; $("day-v").textContent = st.day ? `${st.day} day${st.day > 1 ? "s" : ""}` : "Today"; draw(); tell(st.day ? say.day(st.day) : say[""]); };
 tell(say[""]);
 const ro = new ResizeObserver(draw); ro.observe($("scene"));
