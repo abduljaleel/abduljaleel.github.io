@@ -1,22 +1,24 @@
-# Abdul Jaleel Kavungal — studio portfolio
+# Abdul Jaleel Kavungal
 
-> Studio portfolio of work in trustworthy AI, agent systems, and secure software.
+> Abdul Jaleel Kavungal builds tools that keep AI agents, cloud work and software safe enough for real use. The homepage shows twelve of them, each behind glass and labelled with the trouble it is for.
 
-## Selected work
+## Agents
 
-- [Aletheia](https://abduljaleel.xyz/aletheia/): The unconcealment layer for autonomous agents — twelve products on one stack.
-- [ax](https://abduljaleel.xyz/ax/): The AI coding agent built without the trade-offs.
-- [EvolveHandsAI](https://abduljaleel.xyz/EvolveHandsAI/): Code that breeds better code — an evolutionary code engine.
-- [VIM](https://abduljaleel.xyz/vim/): Vulnerability Inheritance Map.
-- [Wharf](https://abduljaleel.xyz/wharf/): A dock for your Managed Agents.
-- [X-Road](https://abduljaleel.xyz/X-Road/): Secure data exchange that watches, predicts, and explains itself.
-- [LoopbackCloud](https://abduljaleel.xyz/loopbackcloud/): The local cloud for AI agents — AWS, Azure and GCP on localhost.
-- [AgentBeing](https://agentbeing.vercel.app/): The platform that turns coding agents into real teammates.
-- [Cask](https://cask.build/): Git hosting at any scale.
-- [SkillScan](https://skillscanmcp.com/): Inspect agent skills before you install them.
-- [SuperGuardian](https://superguardian.org/): Compliance command centre for Australian super funds.
-- Strand DB: A database for agent context graphs.
+- [Aletheia](https://abduljaleel.xyz/aletheia/): Infrastructure for autonomous AI agents, made up of twelve products.
+- [ax](https://abduljaleel.xyz/ax/): A coding agent for the terminal that picks the model for each turn.
+- [EvolveHandsAI](https://abduljaleel.xyz/EvolveHandsAI/): Breeds better versions of your code against a score you define.
+- [Wharf](https://abduljaleel.xyz/wharf/): An MCP server that runs Anthropic's Managed Agents from a chat.
+- [AgentBeing](https://agentbeing.vercel.app/): People and coding agents working on one team.
 
-## Studio
+## Infrastructure
 
-- https://abduljaleel.xyz/
+- [LoopbackCloud](https://abduljaleel.xyz/loopbackcloud/): AWS, Azure and Google Cloud on your own computer, 100 services in all.
+- [Cask](https://cask.build/): Git hosting that only confirms a push once it is in durable storage.
+- Strand DB: A database that stores each fact with where it came from. Early-stage, with no public page yet.
+- [X-Road AI](https://abduljaleel.xyz/X-Road/): Operator tools that watch X-Road traffic without reading it. An independent community fork.
+
+## Security and compliance
+
+- [VIM](https://abduljaleel.xyz/vim/): Finds every copy of a vulnerability in forked, pasted and renamed code.
+- [SkillScan](https://skillscanmcp.com/): Inspects agent skills before you install them.
+- [SuperGuardian](https://superguardian.org/): Helps Australian super funds catch missing contributions on payday.
