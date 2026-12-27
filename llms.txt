@@ -1,6 +1,6 @@
 # Abdul Jaleel Kavungal
 
-> Abdul Jaleel Kavungal builds tools that keep AI agents, cloud work and software safe enough for real use. The homepage shows twelve of them, each behind glass and labelled with the trouble it is for.
+> Abdul Jaleel Kavungal builds trustworthy systems for the agent era: twelve tools that make AI agents, clouds and code safe to rely on.
 
 ## Agents
 
@@ -14,7 +14,7 @@
 
 - [LoopbackCloud](https://abduljaleel.xyz/loopbackcloud/): AWS, Azure and Google Cloud on your own computer, 100 services in all.
 - [Cask](https://cask.build/): Git hosting that only confirms a push once it is in durable storage.
-- Strand DB: A database that stores each fact with where it came from. Early-stage, with no public page yet.
+- [Strand DB](https://stranddb.vercel.app/): A database that stores each fact with where it came from. Version 1 is open source and runs on one machine.
 - [X-Road AI](https://abduljaleel.xyz/X-Road/): Operator tools that watch X-Road traffic without reading it. An independent community fork.
 
 ## Security and compliance
